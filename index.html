@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSK 2 Oefenmodule — Bauhaus Edition v1.3</title>
+  <style>
+    :root {
+      --red: #D63230;
+      --blue: #1B4F9C;
+      --yellow: #F2C200;
+      --black: #141414;
+      --cream: #F5F2EA;
+      --white: #FFFFFF;
+      --muted: #55524A;
+      --border: 3px solid var(--black);
+      --shadow: 5px 5px 0px var(--black);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      line-height: 1.5;
+    }
+    .top-stripe {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr 0.6fr;
+      height: 14px;
+      border-bottom: var(--border);
+    }
+    .s-red { background: var(--red); }
+    .s-blue { background: var(--blue); }
+    .s-yellow { background: var(--yellow); }
+    .s-black { background: var(--black); }
+    header {
+      background: var(--white);
+      border-bottom: var(--border);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 18px 18px;
+      grid-template-rows: 18px 18px;
+      border: 2px solid var(--black);
+    }
+    .logo-grid div:nth-child(1) { background: var(--red); }
+    .logo-grid div:nth-child(2) { background: var(--yellow); }
+    .logo-grid div:nth-child(3) { background: var(--blue); }
+    .logo-grid div:nth-child(4) { background: var(--black); }
+    header h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 900; }
+    header p { margin: 0.1rem 0 0; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    button, .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.55rem 0.9rem;
+      border: 2px solid var(--black);
+      background: var(--white);
+      color: var(--black);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--black);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    button:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--black); }
+    button:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn-red { background: var(--red); color: var(--white); }
+    .btn-blue { background: var(--blue); color: var(--white); }
+    .btn-yellow { background: var(--yellow); color: var(--black); }
+    .btn-black { background: var(--black); color: var(--white); }
+    main { max-width: 1080px; margin: 0 auto; padding: 1.5rem; }
+    .progress-panel {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .progress-track {
+      position: relative;
+      height: 22px;
+      border: 2px solid var(--black);
+      background: #E8E3D5;
+      display: flex;
+      overflow: hidden;
+    }
+    .p-seg-vocab { background: var(--blue); height: 100%; }
+    .p-seg-reading { background: var(--yellow); height: 100%; }
+    .p-seg-writing { background: var(--red); height: 100%; }
+    .p-seg-grammar { background: var(--black); height: 100%; }
+    .threshold-line { position: absolute; left: 80%; top: 0; bottom: 0; width: 3px; background: var(--red); z-index: 2; }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .chapter-card {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: 4px 4px 0 var(--black);
+      padding: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+    }
+    .chapter-card.locked { background: #E3DFD3; color: #6B675E; cursor: not-allowed; box-shadow: 2px 2px 0 #8A867C; }
+    .chapter-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+    .ch-num { font-weight: 900; font-size: 0.85rem; padding: 0.15rem 0.45rem; border: 2px solid var(--black); background: var(--yellow); color: var(--black); }
+    .chapter-card.passed .ch-num { background: var(--blue); color: var(--white); }
+    .chapter-card.locked .ch-num { background: #CFCBC0; }
+    .ch-title { font-size: 1.05rem; font-weight: 800; margin: 0.2rem 0; }
+    .ch-meta { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .phase-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
+    .phase-tab {
+      border: var(--border);
+      padding: 0.75rem 0.6rem;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      background: var(--white);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--black);
+    }
+    .phase-tab[data-phase="vocab"].active { background: var(--blue); color: var(--white); }
+    .phase-tab[data-phase="reading"].active { background: var(--yellow); color: var(--black); }
+    .phase-tab[data-phase="writing"].active { background: var(--red); color: var(--white); }
+    .phase-tab[data-phase="grammar"].active { background: var(--black); color: var(--white); }
+    .panel { background: var(--white); border: var(--border); box-shadow: var(--shadow); padding: 1.5rem; }
+    .panel h2 { margin: 0 0 0.3rem; font-size: 1.35rem; font-weight: 900; }
+    .panel-sub { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+    .exercise-item { border: 2px solid var(--black); padding: 1rem; margin-bottom: 1rem; background: #FCFBF7; }
+    .hanzi-large { font-size: 1.65rem; font-weight: 800; letter-spacing: 0.04em; margin: 0.25rem 0; }
+    .options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .opt-btn { background: var(--white); text-transform: none; font-size: 0.95rem; font-weight: 700; }
+    .opt-btn.correct { background: #1B7F4B; color: var(--white); }
+    .opt-btn.wrong { background: var(--red); color: var(--white); }
+    .feedback { margin-top: 0.65rem; font-size: 0.9rem; font-weight: 700; padding: 0.5rem 0.7rem; border-left: 5px solid var(--black); background: #EFECE3; }
+    .feedback.ok { border-color: #1B7F4B; }
+    .feedback.err { border-color: var(--red); }
+    textarea { width: 100%; padding: 0.6rem; border: 2px solid var(--black); font-family: inherit; font-size: 1rem; margin-top: 0.5rem; background: var(--white); }
+    .hint-box { margin-top: 0.5rem; font-size: 0.9rem; color: var(--blue); font-weight: 700; }
+    .score-banner { margin-top: 1.25rem; padding: 1rem; border: var(--border); background: var(--yellow); font-weight: 800; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .hidden { display: none; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 20, 20, 0.7); display: none; justify-content: center; align-items: center; padding: 1rem; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--white); border: var(--border); box-shadow: 8px 8px 0 var(--black); max-width: 560px; width: 100%; padding: 1.5rem; }
+    .modal h3 { margin-top: 0; text-transform: uppercase; font-weight: 900; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    @media (max-width: 680px) { .phase-tabs { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="top-stripe">
+    <div class="s-red"></div><div class="s-blue"></div><div class="s-yellow"></div><div class="s-black"></div>
+  </div>
+  <header>
+    <div class="brand">
+      <div class="logo-grid" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+      <div>
+        <h1>HSK 2 Oefenmodule</h1>
+        <p>Bauhaus Edition v1.3 · Minimaal 4 vragen/opdrachten per onderdeel</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnData" class="btn-yellow">Voortgang &amp; Data</button>
+      <button id="btnHome" class="btn-black hidden">← Hoofdstukken</button>
+    </div>
+  </header>
+  <main>
+    <section id="viewHome">
+      <div class="progress-panel">
+        <div class="progress-header">
+          <span>Totale Voortgang HSK 2</span>
+          <span id="overallStats">0 / 15 hoofdstukken gehaald (drempel: 80%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="overallBar" style="width: 0%; background: var(--blue);"></div>
+        </div>
+      </div>
+      <div id="chapterGrid" class="chapter-grid"></div>
+    </section>
+    <section id="viewChapter" class="hidden">
+      <div class="progress-panel">
+        <div class="progress-header">
+          <span id="chHeaderTitle">Hoofdstuk 1</span>
+          <span id="chScoreText">0 / 0 punten (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="segVocab" class="p-seg-vocab" style="width:0%"></div>
+          <div id="segReading" class="p-seg-reading" style="width:0%"></div>
+          <div id="segWriting" class="p-seg-writing" style="width:0%"></div>
+          <div id="segGrammar" class="p-seg-grammar" style="width:0%"></div>
+          <div class="threshold-line" title="80% drempel"></div>
+        </div>
+      </div>
+      <div class="phase-tabs">
+        <button class="phase-tab active" data-phase="vocab">1. Woordenschat</button>
+        <button class="phase-tab" data-phase="reading">2. Hanzi lezen</button>
+        <button class="phase-tab" data-phase="writing">3. Zinnen maken</button>
+        <button class="phase-tab" data-phase="grammar">4. Grammatica</button>
+      </div>
+      <div id="exercisePanel" class="panel"></div>
+    </section>
+  </main>
+  <div id="dataModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Voortgang &amp; Hoofdstukdata (JSON)</h3>
+      <p>Sla je eigen voortgang op als JSON, of importeer een extra hoofdstukbestand (minimaal 4 items per onderdeel aanbevolen).</p>
+      <div class="modal-actions">
+        <button id="btnExportProgress" class="btn-blue">Exporteer voortgang</button>
+        <button id="btnDownloadTemplate" class="btn-yellow">Voorbeeldschema (.json)</button>
+        <label class="btn btn-black" for="fileImport">Importeer JSON</label>
+        <input id="fileImport" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+      <div class="modal-actions" style="margin-top:1.25rem; justify-content:space-between;">
+        <button id="btnResetProgress" class="btn-red">Reset voortgang</button>
+        <button id="btnCloseModal">Sluiten</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const STORAGE_KEY_PROGRESS = "hsk2_bauhaus_progress_v1";
+    const STORAGE_KEY_CUSTOM_CH = "hsk2_bauhaus_custom_chapters_v1";
+    const PASS_THRESHOLD = 0.8;
+
+    const DEFAULT_CHAPTERS = [
+  {
+    "chapter": 1,
+    "title": "九月去北京旅游最好",
+    "subtitle": "Les 1 - Reizen en het beste seizoen",
+    "vocab": [
+      {
+        "hanzi": "旅游",
+        "pinyin": "lǚyóu",
+        "meaning": "reizen / op reis gaan",
+        "distractors": [
+          "工作",
+          "睡觉",
+          "运动"
+        ]
+      },
+      {
+        "hanzi": "觉得",
+        "pinyin": "juéde",
+        "meaning": "vinden / denken dat",
+        "distractors": [
+          "希望",
+          "准备",
+          "知道"
+        ]
+      },
+      {
+        "hanzi": "最",
+        "pinyin": "zuì",
+        "meaning": "het meest",
+        "distractors": [
+          "非常",
+          "很",
+          "也"
+        ]
+      },
+      {
+        "hanzi": "为什么",
+        "pinyin": "wèishénme",
+        "meaning": "waarom",
+        "distractors": [
+          "怎么",
+          "什么",
+          "谁"
+        ]
+      }
+    ],
+    "reading": [
+      {
+        "hanzi": "九月去北京旅游最好。",
+        "pinyin": "Jiǔyuè qù Běijīng lǚyóu zuì hǎo.",
+        "translation": "In september naar Beijing reizen is het beste."
+      },
+      {
+        "hanzi": "我觉得这个时候不冷也不热。",
+        "pinyin": "Wǒ juéde zhège shíhou bù lěng yě bù rè.",
+        "translation": "Ik vind dat het in deze tijd niet koud en ook niet heet is."
+      },
+      {
+        "hanzi": "你为什么喜欢去北京？",
+        "pinyin": "Nǐ wèishénme xǐhuan qù Běijīng?",
+        "translation": "Waarom ga je graag naar Beijing?"
+      },
+      {
+        "hanzi": "我最喜欢和朋友一起去运动。",
+        "pinyin": "Wǒ zuì xǐhuan hé péngyou yìqǐ qù yùndòng.",
+        "translation": "Ik ga het liefst samen met vrienden sporten."
+      }
+    ],
+    "writing": [
+      {
+        "prompt": "Schrijf in het Chinees: Ik vind dat het weer vandaag erg goed is.",
+        "hint": "Gebruik 我觉得, 今天, 天气, 很好.",
+        "modelAnswer": "我觉得今天天气很好。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Wanneer ga jij op reis naar Beijing?",
+        "hint": "Gebruik 你, 什么时候, 去, 北京, 旅游.",
+        "modelAnswer": "你什么时候去北京旅游？"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Ik vind het niet koud en ook niet heet.",
+        "hint": "Gebruik 我觉得, 不冷, 也不热.",
+        "modelAnswer": "我觉得不冷也不热。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Wij gaan bijna naar school / les.",
+        "hint": "Gebruik 我们, 要, 上课, 了.",
+        "modelAnswer": "我们要上课了。"
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "要……了 (staat op het punt te)",
+        "explanation": "Geeft aan dat iets bijna gaat gebeuren.",
+        "question": "Vul in: 我们____去北京旅游了。",
+        "options": [
+          "要",
+          "最",
+          "在"
+        ],
+        "answer": "要"
+      },
+      {
+        "pattern": "最 (het meest / overtreffende trap)",
+        "explanation": "Zet 最 voor een bijvoeglijk naamwoord of werkwoord van gevoel (zoals 喜欢).",
+        "question": "Vul in: 九月的天气____好。",
+        "options": [
+          "最",
+          "也",
+          "不"
+        ],
+        "answer": "最"
+      },
+      {
+        "pattern": "几 / 多 (aantallen en vragen)",
+        "explanation": "Gebruik 几 voor kleine aantallen (<10) of om te vragen naar de dag/maand.",
+        "question": "Vul in: 你____月去中国？",
+        "options": [
+          "几",
+          "最",
+          "很"
+        ],
+        "answer": "几"
+      },
+      {
+        "pattern": "不……也不…… (noch... noch...)",
+        "explanation": "Verbindt twee ontkenningen om evenwicht uit te drukken.",
+        "question": "Vul in: 今天不冷____不热。",
+        "options": [
+          "也",
+          "最",
+          "要"
+        ],
+        "answer": "也"
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "title": "我每天六点起床",
+    "subtitle": "Les 2 - Dagelijkse routine en gezondheid",
+    "vocab": [
+      {
+        "hanzi": "生病",
+        "pinyin": "shēngbìng",
+        "meaning": "ziek worden / ziek zijn",
+        "distractors": [
+          "起床",
+          "休息",
+          "出院"
+        ]
+      },
+      {
+        "hanzi": "每",
+        "pinyin": "měi",
+        "meaning": "elk / ieder",
+        "distractors": [
+          "最",
+          "再",
+          "多"
+        ]
+      },
+      {
+        "hanzi": "起床",
+        "pinyin": "qǐchuáng",
+        "meaning": "opstaan (uit bed)",
+        "distractors": [
+          "睡觉",
+          "跑步",
+          "上班"
+        ]
+      },
+      {
+        "hanzi": "身体",
+        "pinyin": "shēntǐ",
+        "meaning": "lichaam / gezondheid",
+        "distractors": [
+          "眼睛",
+          "时间",
+          "医院"
+        ]
+      }
+    ],
+    "reading": [
+      {
+        "hanzi": "我每天六点起床去跑步。",
+        "pinyin": "Wǒ měitiān liù diǎn qǐchuáng qù pǎobù.",
+        "translation": "Ik sta elke dag om zes uur op om te gaan hardlopen."
+      },
+      {
+        "hanzi": "他生病了，今天要休息。",
+        "pinyin": "Tā shēngbìng le, jīntiān yào xiūxi.",
+        "translation": "Hij is ziek en moet vandaag rusten."
+      },
+      {
+        "hanzi": "你每天晚上几点睡觉？",
+        "pinyin": "Nǐ měitiān wǎnshang jǐ diǎn shuìjiào?",
+        "translation": "Hoe laat ga jij elke avond slapen?"
+      },
+      {
+        "hanzi": "王医生说他星期二能出院。",
+        "pinyin": "Wáng yīshēng shuō tā xīngqī'èr néng chūyuàn.",
+        "translation": "Dokter Wang zegt dat hij dinsdag uit het ziekenhuis mag."
+      }
+    ],
+    "writing": [
+      {
+        "prompt": "Schrijf in het Chinees: Ik sta elke dag om zeven uur op.",
+        "hint": "Gebruik 我, 每天, 七点, 起床.",
+        "modelAnswer": "我每天七点起床。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Hij is ziek en kan niet naar school gaan.",
+        "hint": "Gebruik 他, 生病了, 不能, 去学校.",
+        "modelAnswer": "他生病了，不能去学校。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Hoe gaat het met jouw gezondheid?",
+        "hint": "Gebruik 你的, 身体, 怎么样.",
+        "modelAnswer": "你的身体怎么样？"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Ga jij elke dag hardlopen?",
+        "hint": "Gebruik 你, 是不是, 每天, 都, 跑步.",
+        "modelAnswer": "你是不是每天都跑步？"
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "是不是 (bevestigende vraag)",
+        "explanation": "Wordt gebruikt om een aanname te controleren ('is het niet zo dat...?').",
+        "question": "Vul in: 你____每天都跑步？",
+        "options": [
+          "是不是",
+          "怎么",
+          "哪儿"
+        ],
+        "answer": "是不是"
+      },
+      {
+        "pattern": "每 + maatwoord + 都",
+        "explanation": "Na 每 (elk/ieder) volgt meestal 都 (allemaal/altijd).",
+        "question": "Vul in: 我每天____去学校。",
+        "options": [
+          "都",
+          "也",
+          "要"
+        ],
+        "answer": "都"
+      },
+      {
+        "pattern": "多 (vragen naar hoogte/leeftijd/tijd)",
+        "explanation": "Zet 多 voor een bijvoeglijk naamwoord om een mate te vragen (bijv. 多高, 多大).",
+        "question": "Vul in: 你今年____大？",
+        "options": [
+          "多",
+          "几",
+          "很"
+        ],
+        "answer": "多"
+      },
+      {
+        "pattern": "能 (kunnen / mogelijk zijn)",
+        "explanation": "Geeft een mogelijkheid of toestemming aan.",
+        "question": "Vul in: 他生病了，今天不____上班。",
+        "options": [
+          "能",
+          "最",
+          "要"
+        ],
+        "answer": "能"
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "title": "我左边那个是我的",
+    "subtitle": "Les 3 - Plaats, richting en bezit",
+    "vocab": [
+      {
+        "hanzi": "左边",
+        "pinyin": "zuǒbian",
+        "meaning": "linkerkant",
+        "distractors": [
+          "右边",
+          "前边",
+          "后边"
+        ]
+      },
+      {
+        "hanzi": "旁边",
+        "pinyin": "pángbiān",
+        "meaning": "naast / ernaast",
+        "distractors": [
+          "里边",
+          "外边",
+          "上边"
+        ]
+      },
+      {
+        "hanzi": "手表",
+        "pinyin": "shǒubiǎo",
+        "meaning": "polshorloge",
+        "distractors": [
+          "手机",
+          "报纸",
+          "椅子"
+        ]
+      },
+      {
+        "hanzi": "送",
+        "pinyin": "sòng",
+        "meaning": "cadeau geven / brengen",
+        "distractors": [
+          "买",
+          "卖",
+          "找"
+        ]
+      }
+    ],
+    "reading": [
+      {
+        "hanzi": "桌子上那个手表是我的。",
+        "pinyin": "Zhuōzi shang nàge shǒubiǎo shì wǒ de.",
+        "translation": "Dat horloge op de tafel is van mij."
+      },
+      {
+        "hanzi": "她就坐在我的旁边。",
+        "pinyin": "Tā jiù zuò zài wǒ de pángbiān.",
+        "translation": "Zij zit precies naast mij."
+      },
+      {
+        "hanzi": "这个红衣服是妈妈送给我的。",
+        "pinyin": "Zhège hóng yīfu shì māma sòng gěi wǒ de.",
+        "translation": "Deze rode kleding heeft mama mij cadeau gegeven."
+      },
+      {
+        "hanzi": "我左边那个杯子是他的。",
+        "pinyin": "Wǒ zuǒbian nàge bēizi shì tā de.",
+        "translation": "Die beker links van mij is van hem."
+      }
+    ],
+    "writing": [
+      {
+        "prompt": "Schrijf in het Chinees: Die naast mij is mijn vriend.",
+        "hint": "Gebruik 我旁边, 那个, 是, 我的朋友.",
+        "modelAnswer": "我旁边那个是我的朋友。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Dat horloge op tafel is niet van mij.",
+        "hint": "Gebruik 桌子上, 那个手表, 不是, 我的.",
+        "modelAnswer": "桌子上那个手表不是我的。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Mijn vader heeft mij dit boek gegeven.",
+        "hint": "Gebruik 这本书, 是, 我爸爸, 送给我的.",
+        "modelAnswer": "这本书是我爸爸送给我的。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: De kat zit links van de stoel.",
+        "hint": "Gebruik 猫, 在, 椅子, 左边.",
+        "modelAnswer": "猫在椅子左边。"
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "的-constructie (weglaten van het naamwoord)",
+        "explanation": "Als het duidelijk is waar het over gaat, kun je na 的 het naamwoord weglaten: 我的 = die van mij.",
+        "question": "Vul in: 这本书不是我的，是____。",
+        "options": [
+          "他的",
+          "他",
+          "的"
+        ],
+        "answer": "他的"
+      },
+      {
+        "pattern": "一下 (even / kort)",
+        "explanation": "Na een werkwoord verzacht 一下 de handeling ('even iets doen').",
+        "question": "Vul in: 你帮我看____。",
+        "options": [
+          "一下",
+          "一点",
+          "一次"
+        ],
+        "answer": "一下"
+      },
+      {
+        "pattern": "真 (echt / werkelijk)",
+        "explanation": "Gebruik 真 voor een bijvoeglijk naamwoord om enthousiasme uit te drukken.",
+        "question": "Vul in: 这件衣服____好看！",
+        "options": [
+          "真",
+          "也",
+          "最"
+        ],
+        "answer": "真"
+      },
+      {
+        "pattern": "在 + plaats (locatie)",
+        "explanation": "Gebruik 在 gevolgd door een plaatswoord om te zeggen waar iets of iemand is.",
+        "question": "Vul in: 我的手机____桌子上。",
+        "options": [
+          "在",
+          "是",
+          "有"
+        ],
+        "answer": "在"
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "title": "这个工作是他帮我介绍的",
+    "subtitle": "Les 4 - Hulp aanbieden en werk vinden",
+    "vocab": [
+      {
+        "hanzi": "工作",
+        "pinyin": "gōngzuò",
+        "meaning": "werk / werken",
+        "distractors": [
+          "学习",
+          "睡觉",
+          "旅游"
+        ]
+      },
+      {
+        "hanzi": "介绍",
+        "pinyin": "jièshào",
+        "meaning": "voorstellen / aanbevelen",
+        "distractors": [
+          "帮助",
+          "准备",
+          "告诉"
+        ]
+      },
+      {
+        "hanzi": "帮",
+        "pinyin": "bāng",
+        "meaning": "helpen",
+        "distractors": [
+          "找",
+          "等",
+          "让"
+        ]
+      },
+      {
+        "hanzi": "已经",
+        "pinyin": "yǐjīng",
+        "meaning": "al / reeds",
+        "distractors": [
+          "非常",
+          "可能",
+          "一定"
+        ]
+      },
+      {
+        "hanzi": "时间",
+        "pinyin": "shíjiān",
+        "meaning": "tijd",
+        "distractors": [
+          "地方",
+          "意思",
+          "事情"
+        ]
+      }
+    ],
+    "reading": [
+      {
+        "hanzi": "这个工作是他帮我介绍的。",
+        "pinyin": "Zhège gōngzuò shì tā bāng wǒ jièshào de.",
+        "translation": "Dit werk is door hem voor mij geregeld / aanbevolen."
+      },
+      {
+        "hanzi": "你明天有时间吗？",
+        "pinyin": "Nǐ míngtiān yǒu shíjiān ma?",
+        "translation": "Heb je morgen tijd?"
+      },
+      {
+        "hanzi": "我已经准备好了。",
+        "pinyin": "Wǒ yǐjīng zhǔnbèi hǎo le.",
+        "translation": "Ik ben al klaar met voorbereiden."
+      },
+      {
+        "hanzi": "非常谢谢你帮助我！",
+        "pinyin": "Fēicháng xièxie nǐ bāngzhù wǒ!",
+        "translation": "Heel erg bedankt dat je mij helpt!"
+      }
+    ],
+    "writing": [
+      {
+        "prompt": "Schrijf in het Chinees: Ik heb mijn vriend al geholpen.",
+        "hint": "Gebruik 我, 已经, 帮, 朋友, 了.",
+        "modelAnswer": "我已经帮我的朋友了。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Ik ken hem nog niet.",
+        "hint": "Gebruik 我, 还不, 认识, 他.",
+        "modelAnswer": "我还不认识他。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Hij heeft dit werk aan mij voorgesteld.",
+        "hint": "Gebruik 这个工作, 是, 他, 介绍给我的.",
+        "modelAnswer": "这个工作是他介绍给我的。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Heb je vandaag tijd om te rusten?",
+        "hint": "Gebruik 你, 今天, 有时间, 休息, 吗.",
+        "modelAnswer": "你今天有时间休息吗？"
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "是……的 (nadruk op wie)",
+        "explanation": "Gebruik 是……的 bij een voltooide handeling om te benadrukken wie iets heeft gedaan.",
+        "question": "Vul in: 这本书____我爸爸买的。",
+        "options": [
+          "是",
+          "有",
+          "在"
+        ],
+        "answer": "是"
+      },
+      {
+        "pattern": "已经……了 (al gebeurd)",
+        "explanation": "Combineer 已经 (al) met 了 aan het eind van de zin om te benadrukken dat iets af is.",
+        "question": "Vul in: 我____吃完饭了。",
+        "options": [
+          "已经",
+          "正在",
+          "非常"
+        ],
+        "answer": "已经"
+      },
+      {
+        "pattern": "……的时候 (wanneer / ten tijde van)",
+        "explanation": "Zet 的时候 achter een werkwoord of tijdwoord om 'wanneer' uit te drukken.",
+        "question": "Vul in: 我去北京____，天气很好。",
+        "options": [
+          "的时候",
+          "以后",
+          "以前"
+        ],
+        "answer": "的时候"
+      },
+      {
+        "pattern": "帮 + persoon + werkwoord (iemand helpen iets te doen)",
+        "explanation": "Zet de persoon die je helpt direct na 帮.",
+        "question": "Vul in: 他____我找工作。",
+        "options": [
+          "帮",
+          "给",
+          "送"
+        ],
+        "answer": "帮"
+      }
+    ]
+  }
+];
+    for (let i = 5; i <= 15; i++) {
+      DEFAULT_CHAPTERS.push({
+        chapter: i,
+        title: `Hoofdstuk ${i}`,
+        subtitle: "Nog geen eigen JSON geladen",
+        placeholder: true,
+        vocab: [],
+        reading: [],
+        writing: [],
+        grammar: []
+      });
+    }
+
+    let state = {
+      currentChapter: null,
+      currentPhase: "vocab",
+      progress: loadJSON(STORAGE_KEY_PROGRESS, {}),
+      customChapters: loadJSON(STORAGE_KEY_CUSTOM_CH, {})
+    };
+
+    function loadJSON(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(state.progress));
+      localStorage.setItem(STORAGE_KEY_CUSTOM_CH, JSON.stringify(state.customChapters));
+    }
+    function getChapterData(num) {
+      return state.customChapters[num] || DEFAULT_CHAPTERS.find(c => c.chapter === num);
+    }
+    function getMaxPoints(ch) {
+      return ch.vocab.length * 1 + ch.reading.length * 1 + ch.writing.length * 2 + ch.grammar.length * 2;
+    }
+    function getChapterProgress(num) {
+      if (!state.progress[num]) state.progress[num] = { vocab: {}, reading: {}, writing: {}, grammar: {} };
+      return state.progress[num];
+    }
+    function sumScores(obj) { return Object.values(obj || {}).reduce((a, b) => a + (Number(b) || 0), 0); }
+    function getChapterScore(num) {
+      const p = getChapterProgress(num);
+      const ch = getChapterData(num);
+      const max = getMaxPoints(ch);
+      const vocab = sumScores(p.vocab), reading = sumScores(p.reading), writing = sumScores(p.writing), grammar = sumScores(p.grammar);
+      const total = vocab + reading + writing + grammar;
+      const pct = max > 0 ? Math.round((total / max) * 100) : 0;
+      return { vocab, reading, writing, grammar, total, max, pct, passed: max > 0 && total / max >= PASS_THRESHOLD };
+    }
+    function isUnlocked(num) { return num === 1 ? true : getChapterScore(num - 1).passed; }
+
+    function renderHome() {
+      document.getElementById("viewHome").classList.remove("hidden");
+      document.getElementById("viewChapter").classList.add("hidden");
+      document.getElementById("btnHome").classList.add("hidden");
+      const grid = document.getElementById("chapterGrid");
+      grid.innerHTML = "";
+      let passedCount = 0;
+      for (let i = 1; i <= 15; i++) {
+        const ch = getChapterData(i);
+        const sc = getChapterScore(i);
+        if (sc.passed) passedCount++;
+        const unlocked = isUnlocked(i) && !ch.placeholder;
+        const card = document.createElement("div");
+        card.className = "chapter-card" + (sc.passed ? " passed" : "") + (!unlocked ? " locked" : "");
+        card.innerHTML = `
+          <div class="chapter-top"><span class="ch-num">LES ${i}</span><span>${sc.passed ? "✓" : unlocked ? "OPEN" : "🔒"}</span></div>
+          <div class="ch-title">${ch.title}</div>
+          <div class="ch-meta">${ch.placeholder ? "Importeer JSON" : `${sc.total}/${sc.max} pt (${sc.pct}%)`}</div>
+        `;
+        if (unlocked) card.addEventListener("click", () => openChapter(i));
+        grid.appendChild(card);
+      }
+      document.getElementById("overallStats").textContent = `${passedCount} / 15 hoofdstukken gehaald (drempel: 80%)`;
+      document.getElementById("overallBar").style.width = `${(passedCount / 15) * 100}%`;
+    }
+
+    function openChapter(num) {
+      state.currentChapter = num;
+      state.currentPhase = "vocab";
+      document.getElementById("viewHome").classList.add("hidden");
+      document.getElementById("viewChapter").classList.remove("hidden");
+      document.getElementById("btnHome").classList.remove("hidden");
+      updateChapterHeader();
+      renderPhase();
+    }
+
+    function updateChapterHeader() {
+      const ch = getChapterData(state.currentChapter);
+      const sc = getChapterScore(state.currentChapter);
+      document.getElementById("chHeaderTitle").textContent = `Les ${ch.chapter}: ${ch.title}`;
+      document.getElementById("chScoreText").textContent = `${sc.total} / ${sc.max} pt (${sc.pct}%)`;
+      const pctOf = val => (sc.max > 0 ? (val / sc.max) * 100 : 0);
+      document.getElementById("segVocab").style.width = pctOf(sc.vocab) + "%";
+      document.getElementById("segReading").style.width = pctOf(sc.reading) + "%";
+      document.getElementById("segWriting").style.width = pctOf(sc.writing) + "%";
+      document.getElementById("segGrammar").style.width = pctOf(sc.grammar) + "%";
+      document.querySelectorAll(".phase-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.phase === state.currentPhase));
+    }
+
+    function renderPhase() {
+      const ch = getChapterData(state.currentChapter);
+      const p = getChapterProgress(state.currentChapter);
+      const panel = document.getElementById("exercisePanel");
+      panel.innerHTML = "";
+      if (state.currentPhase === "vocab") {
+        panel.innerHTML = `<h2>1. Woordenschat (1 pt per item · ${ch.vocab.length} vragen)</h2><p class="panel-sub">Kies de juiste hanzi voor elk kernwoord uit les ${ch.chapter}.</p>`;
+        ch.vocab.forEach((item, idx) => {
+          const box = document.createElement("div");
+          box.className = "exercise-item";
+          const choices = [item.hanzi, ...(item.distractors || []).slice(0, 3)].sort();
+          box.innerHTML = `<div><strong>Vraag ${idx + 1}:</strong> Wat is het Chinese woord voor <em>${item.meaning}</em>?</div><div class="options"></div><div class="feedback ${p.vocab[idx] === 1 ? "ok" : "hidden"}">${p.vocab[idx] === 1 ? `Goed! ${item.hanzi} (${item.pinyin}) = ${item.meaning}` : ""}</div>`;
+          const optWrap = box.querySelector(".options"), fb = box.querySelector(".feedback");
+          choices.forEach(choice => {
+            const b = document.createElement("button");
+            b.className = "opt-btn";
+            b.textContent = choice;
+            if (p.vocab[idx] === 1 && choice === item.hanzi) b.classList.add("correct");
+            b.addEventListener("click", () => {
+              optWrap.querySelectorAll("button").forEach(x => x.classList.remove("correct", "wrong"));
+              if (choice === item.hanzi) {
+                b.classList.add("correct"); p.vocab[idx] = 1;
+                fb.textContent = `Goed! ${item.hanzi} (${item.pinyin}) = ${item.meaning}`; fb.className = "feedback ok";
+              } else {
+                b.classList.add("wrong"); p.vocab[idx] = 0;
+                fb.textContent = `Nog niet juist. Probeer het opnieuw.`; fb.className = "feedback err";
+              }
+              saveState(); updateChapterHeader();
+            });
+            optWrap.appendChild(b);
+          });
+          panel.appendChild(box);
+        });
+      }
+      if (state.currentPhase === "reading") {
+        panel.innerHTML = `<h2>2. Hanzi-zinnen vlot leren lezen (1 pt per item · ${ch.reading.length} zinnen)</h2><p class="panel-sub">Lees eerst zonder pinyin. Klik pas daarna op de hint of markeer als begrepen.</p>`;
+        ch.reading.forEach((item, idx) => {
+          const box = document.createElement("div");
+          box.className = "exercise-item";
+          box.innerHTML = `<div class="hanzi-large">${item.hanzi}</div><div class="hint-box hidden" id="py-${idx}">${item.pinyin} — "${item.translation}"</div><div class="options"><button class="opt-btn" id="btnPy-${idx}">Toon pinyin &amp; vertaling</button><button class="opt-btn ${p.reading[idx] === 1 ? "correct" : ""}" id="btnReadOk-${idx}">Ik kan dit vlot lezen (+1 pt)</button></div>`;
+          box.querySelector(`#btnPy-${idx}`).addEventListener("click", () => box.querySelector(`#py-${idx}`).classList.toggle("hidden"));
+          box.querySelector(`#btnReadOk-${idx}`).addEventListener("click", e => { p.reading[idx] = 1; e.target.classList.add("correct"); saveState(); updateChapterHeader(); });
+          panel.appendChild(box);
+        });
+      }
+      if (state.currentPhase === "writing") {
+        panel.innerHTML = `<h2>3. Zelf zinnen maken (0–2 pt per item · ${ch.writing.length} opdrachten)</h2><p class="panel-sub">Schrijf je zin in hanzi en vergelijk daarna met het voorbeeldantwoord.</p>`;
+        ch.writing.forEach((item, idx) => {
+          const box = document.createElement("div");
+          box.className = "exercise-item";
+          box.innerHTML = `<div><strong>Opdracht ${idx + 1}:</strong> ${item.prompt}</div><div style="font-size:0.85rem; color:var(--muted); margin-top:0.25rem;">Hint: ${item.hint}</div><textarea rows="2" placeholder="Typ hier je Chinese zin..."></textarea><div class="hint-box hidden" id="mod-${idx}">Voorbeeld: ${item.modelAnswer}</div><div class="options"><button class="opt-btn" id="btnMod-${idx}">Toon voorbeeldantwoord</button><button class="opt-btn ${p.writing[idx] === 1 ? "correct" : ""}" data-pts="1">1 pt (bijna)</button><button class="opt-btn ${p.writing[idx] === 2 ? "correct" : ""}" data-pts="2">2 pt (goed)</button></div>`;
+          box.querySelector(`#btnMod-${idx}`).addEventListener("click", () => box.querySelector(`#mod-${idx}`).classList.toggle("hidden"));
+          box.querySelectorAll("[data-pts]").forEach(btn => btn.addEventListener("click", () => {
+            box.querySelectorAll("[data-pts]").forEach(x => x.classList.remove("correct"));
+            btn.classList.add("correct"); p.writing[idx] = Number(btn.dataset.pts); saveState(); updateChapterHeader();
+          }));
+          panel.appendChild(box);
+        });
+      }
+      if (state.currentPhase === "grammar") {
+        panel.innerHTML = `<h2>4. Grammatica begrijpen en toepassen (2 pt per item · ${ch.grammar.length} vragen)</h2><p class="panel-sub">Bestudeer het patroon en kies het juiste ontbrekende deel.</p>`;
+        ch.grammar.forEach((item, idx) => {
+          const box = document.createElement("div");
+          box.className = "exercise-item";
+          box.innerHTML = `<div><strong>Patroon:</strong> ${item.pattern}</div><div style="font-size:0.9rem; color:var(--muted); margin:0.25rem 0 0.6rem;">${item.explanation}</div><div style="font-weight:800;">${item.question}</div><div class="options"></div><div class="feedback ${p.grammar[idx] === 2 ? "ok" : "hidden"}">${p.grammar[idx] === 2 ? `Goed! Antwoord: ${item.answer}` : ""}</div>`;
+          const optWrap = box.querySelector(".options"), fb = box.querySelector(".feedback");
+          item.options.forEach(opt => {
+            const b = document.createElement("button");
+            b.className = "opt-btn"; b.textContent = opt;
+            if (p.grammar[idx] === 2 && opt === item.answer) b.classList.add("correct");
+            b.addEventListener("click", () => {
+              optWrap.querySelectorAll("button").forEach(x => x.classList.remove("correct", "wrong"));
+              if (opt === item.answer) {
+                b.classList.add("correct"); p.grammar[idx] = 2;
+                fb.textContent = `Goed! Antwoord: ${item.answer}`; fb.className = "feedback ok";
+              } else {
+                b.classList.add("wrong"); p.grammar[idx] = 0;
+                fb.textContent = `Niet juist. Bekijk het patroon hierboven en probeer opnieuw.`; fb.className = "feedback err";
+              }
+              saveState(); updateChapterHeader();
+            });
+            optWrap.appendChild(b);
+          });
+          panel.appendChild(box);
+        });
+      }
+      const sc = getChapterScore(state.currentChapter);
+      const banner = document.createElement("div");
+      banner.className = "score-banner";
+      banner.innerHTML = sc.passed
+        ? `<span>Gehaald! ${sc.total}/${sc.max} pt (${sc.pct}%). Het volgende hoofdstuk is vrijgegeven.</span><button class="btn-blue" id="btnNextCh">Terug naar overzicht</button>`
+        : `<span>Huidige score: ${sc.total}/${sc.max} pt (${sc.pct}%). Behaal minimaal 80% om door te gaan.</span>`;
+      panel.appendChild(banner);
+      const nextBtn = banner.querySelector("#btnNextCh");
+      if (nextBtn) nextBtn.addEventListener("click", renderHome);
+    }
+
+    document.querySelectorAll(".phase-tab").forEach(btn => btn.addEventListener("click", () => { state.currentPhase = btn.dataset.phase; updateChapterHeader(); renderPhase(); }));
+    document.getElementById("btnHome").addEventListener("click", renderHome);
+    document.getElementById("btnData").addEventListener("click", () => document.getElementById("dataModal").classList.add("open"));
+    document.getElementById("btnCloseModal").addEventListener("click", () => document.getElementById("dataModal").classList.remove("open"));
+    function downloadJSON(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
+    }
+    document.getElementById("btnExportProgress").addEventListener("click", () => downloadJSON({ progress: state.progress, customChapters: state.customChapters }, "hsk2-voortgang.json"));
+    document.getElementById("btnDownloadTemplate").addEventListener("click", () => downloadJSON(getChapterData(4), "hsk2-hoofdstuk-sjabloon.json"));
+    document.getElementById("fileImport").addEventListener("change", e => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data)) data.forEach(ch => { if (ch.chapter) state.customChapters[ch.chapter] = ch; });
+          else if (data.chapter) state.customChapters[data.chapter] = data;
+          else if (data.progress || data.customChapters) {
+            if (data.progress) state.progress = data.progress;
+            if (data.customChapters) state.customChapters = { ...state.customChapters, ...data.customChapters };
+          }
+          saveState(); document.getElementById("dataModal").classList.remove("open"); renderHome(); alert("JSON succesvol geïmporteerd!");
+        } catch { alert("Ongeldig JSON-bestand. Controleer de syntaxis."); }
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById("btnResetProgress").addEventListener("click", () => {
+      if (!confirm("Weet je zeker dat je alle opgeslagen voortgang wilt wissen?")) return;
+      state.progress = {}; saveState(); document.getElementById("dataModal").classList.remove("open"); renderHome();
+    });
+    renderHome();
+  </script>
+</body>
+</html>
