@@ -1,192 +1,1040 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dagelijkse Les Chinees – HSK 2</title>
-<meta name="claude:search" content="Chinese lesapp voor Nederlandstalige VWO-leerlingen: dialogen, woorden, grammatica en quizvragen bij HSK 2 alle 15 lessen, met woordtrainer, oefenreeks en planning.">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-body{background:#f8f7f4;color:#1e293b;font-family:Inter,sans-serif}
-.zh{font-family:'Noto Sans SC',sans-serif}
-.box{background:#fff;border:1px solid #e7e5e4;border-radius:1rem;padding:1.25rem}
-.btn{border:1px solid #d6d3d1;border-radius:.75rem;padding:.5rem .9rem;background:#fff;color:#1e293b;font-weight:600;font-size:.85rem}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSK 2 Oefenmodule — Bauhaus Edition v1.3</title>
+  <style>
+    :root {
+      --red: #D63230;
+      --blue: #1B4F9C;
+      --yellow: #F2C200;
+      --black: #141414;
+      --cream: #F5F2EA;
+      --white: #FFFFFF;
+      --muted: #55524A;
+      --border: 3px solid var(--black);
+      --shadow: 5px 5px 0px var(--black);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      line-height: 1.5;
+    }
+    .top-stripe {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr 0.6fr;
+      height: 14px;
+      border-bottom: var(--border);
+    }
+    .s-red { background: var(--red); }
+    .s-blue { background: var(--blue); }
+    .s-yellow { background: var(--yellow); }
+    .s-black { background: var(--black); }
+    header {
+      background: var(--white);
+      border-bottom: var(--border);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 18px 18px;
+      grid-template-rows: 18px 18px;
+      border: 2px solid var(--black);
+    }
+    .logo-grid div:nth-child(1) { background: var(--red); }
+    .logo-grid div:nth-child(2) { background: var(--yellow); }
+    .logo-grid div:nth-child(3) { background: var(--blue); }
+    .logo-grid div:nth-child(4) { background: var(--black); }
+    header h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 900; }
+    header p { margin: 0.1rem 0 0; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    button, .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.55rem 0.9rem;
+      border: 2px solid var(--black);
+      background: var(--white);
+      color: var(--black);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--black);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    button:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--black); }
+    button:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn-red { background: var(--red); color: var(--white); }
+    .btn-blue { background: var(--blue); color: var(--white); }
+    .btn-yellow { background: var(--yellow); color: var(--black); }
+    .btn-black { background: var(--black); color: var(--white); }
+    main { max-width: 1080px; margin: 0 auto; padding: 1.5rem; }
+    .progress-panel {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .progress-track {
+      position: relative;
+      height: 22px;
+      border: 2px solid var(--black);
+      background: #E8E3D5;
+      display: flex;
+      overflow: hidden;
+    }
+    .p-seg-vocab { background: var(--blue); height: 100%; }
+    .p-seg-reading { background: var(--yellow); height: 100%; }
+    .p-seg-writing { background: var(--red); height: 100%; }
+    .p-seg-grammar { background: var(--black); height: 100%; }
+    .threshold-line { position: absolute; left: 80%; top: 0; bottom: 0; width: 3px; background: var(--red); z-index: 2; }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .chapter-card {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: 4px 4px 0 var(--black);
+      padding: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+    }
+    .chapter-card.locked { background: #E3DFD3; color: #6B675E; cursor: not-allowed; box-shadow: 2px 2px 0 #8A867C; }
+    .chapter-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+    .ch-num { font-weight: 900; font-size: 0.85rem; padding: 0.15rem 0.45rem; border: 2px solid var(--black); background: var(--yellow); color: var(--black); }
+    .chapter-card.passed .ch-num { background: var(--blue); color: var(--white); }
+    .chapter-card.locked .ch-num { background: #CFCBC0; }
+    .ch-title { font-size: 1.05rem; font-weight: 800; margin: 0.2rem 0; }
+    .ch-meta { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .phase-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
+    .phase-tab {
+      border: var(--border);
+      padding: 0.75rem 0.6rem;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      background: var(--white);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--black);
+    }
+    .phase-tab[data-phase="vocab"].active { background: var(--blue); color: var(--white); }
+    .phase-tab[data-phase="reading"].active { background: var(--yellow); color: var(--black); }
+    .phase-tab[data-phase="writing"].active { background: var(--red); color: var(--white); }
+    .phase-tab[data-phase="grammar"].active { background: var(--black); color: var(--white); }
+    .panel { background: var(--white); border: var(--border); box-shadow: var(--shadow); padding: 1.5rem; }
+    .panel h2 { margin: 0 0 0.3rem; font-size: 1.35rem; font-weight: 900; }
+    .panel-sub { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+    .exercise-item { border: 2px solid var(--black); padding: 1rem; margin-bottom: 1rem; background: #FCFBF7; }
+    .hanzi-large { font-size: 1.65rem; font-weight: 800; letter-spacing: 0.04em; margin: 0.25rem 0; }
+    .options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .opt-btn { background: var(--white); text-transform: none; font-size: 0.95rem; font-weight: 700; }
+    .opt-btn.correct { background: #1B7F4B; color: var(--white); }
+    .opt-btn.wrong { background: var(--red); color: var(--white); }
+    .feedback { margin-top: 0.65rem; font-size: 0.9rem; font-weight: 700; padding: 0.5rem 0.7rem; border-left: 5px solid var(--black); background: #EFECE3; }
+    .feedback.ok { border-color: #1B7F4B; }
+    .feedback.err { border-color: var(--red); }
+    textarea { width: 100%; padding: 0.6rem; border: 2px solid var(--black); font-family: inherit; font-size: 1rem; margin-top: 0.5rem; background: var(--white); }
+    .hint-box { margin-top: 0.5rem; font-size: 0.9rem; color: var(--blue); font-weight: 700; }
+    .score-banner { margin-top: 1.25rem; padding: 1rem; border: var(--border); background: var(--yellow); font-weight: 800; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .hidden { display: none; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 20, 20, 0.7); display: none; justify-content: center; align-items: center; padding: 1rem; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--white); border: var(--border); box-shadow: 8px 8px 0 var(--black); max-width: 560px; width: 100%; padding: 1.5rem; }
+    .modal h3 { margin-top: 0; text-transform: uppercase; font-weight: 900; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    @media (max-width: 680px) { .phase-tabs { grid-template-columns: repeat(2, 1fr); } }
+  </style>
 </head>
 <body>
-<main class="max-w-3xl mx-auto p-4 space-y-4">
-<header class="box"><h1 class="text-xl font-extrabold">Dagelijkse Chinese Micro-les</h1>
-<p class="text-sm mt-1">🔥 <b id="streak">0</b> dagen op rij · <span id="days"></span></p>
-<select id="sel" class="btn w-full mt-3"></select>
-<div id="grid" class="grid grid-cols-5 gap-2 mt-3"></div>
-<p class="text-xs mt-2">Grijs vanaf 10% · Lichtblauw vanaf 40% · Geel vanaf 60% · Groen ✓ 100% van alle punten. Bewaard op dit apparaat.</p><div id="meter" class="mt-2 text-sm"></div></header>
-<section class="box"><h2 id="title" class="font-bold text-lg"></h2>
-<div class="flex flex-wrap gap-2 my-3"><button class="btn" id="py">Pinyin aan/uit</button><button class="btn" id="nl">Vertaling aan/uit</button><button class="btn" id="tv">🔁 Terugvertalen</button><button class="btn" id="tts">🔊 Spreek uit</button></div>
-<label class="block text-sm font-semibold mb-3">Stem<select id="voice" class="btn w-full mt-1"></select></label>
-<label class="block text-sm font-semibold mb-3">Spreeksnelheid<select id="rate" class="btn w-full mt-1"><option value="0.4">Heel langzaam</option><option value="0.6">Langzaam</option><option value="0.85" selected>Normaal</option><option value="1">Vlot</option></select></label>
-<p id="voicemsg" class="text-sm text-amber-700 mb-3"></p>
-<p class="text-sm mb-2">Vink af wat je zonder hulp kunt (elk 0,5 punt).</p><div id="dialog" class="space-y-2"></div><div id="dq" class="mt-4"></div></section>
-<section class="box"><h2 class="font-bold mb-3">Woorden (tik voor uitleg)</h2><div id="vocab" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div></section>
-<section class="box"><h2 class="font-bold">💡 Grammatica</h2><p id="gram" class="text-sm mt-2"></p></section>
-<section class="box"><h2 class="font-bold mb-3">✏️ <span id="qtitle">8 oefeningen</span></h2><div id="quiz" class="space-y-4"></div>
-<button id="reset" class="btn">Opnieuw</button><p id="score" class="mt-3 font-bold"></p></section>
-<section class="box"><h2 class="font-bold mb-2">🧠 Woordtrainer</h2>
-<div class="grid sm:grid-cols-2 gap-2"><select id="tl" class="btn"></select><select id="tm" class="btn"><option value="0">Karakter → betekenis</option><option value="1">Nederlands → karakter</option><option value="2">Luisteren → karakter</option><option value="3">Karakter → pinyin typen</option></select></div>
-<label class="block text-sm my-2"><input type="checkbox" id="tx"> ook extra woorden van deze les</label>
-<button class="btn" id="tstart">Start oefenronde</button><div id="tq" class="mt-3"></div></section>
-<section class="box"><h2 class="font-bold">📅 Planning (2 weken per les, 5 dagen per week)</h2>
-<p class="text-sm my-2">Dag 1–2 dialoog en woorden, 3–4 karakters schrijven, 5–6 grammatica, 7–8 werkboek en luisteren, 9 quiz, 10 herhaling.</p><ol id="plan" class="text-sm list-decimal pl-5"></ol></section>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-const L=[
-{t:"九月去北京旅游最好",d:[["你觉得什么时候去北京最好？","Nǐ juéde shénme shíhou qù Běijīng zuì hǎo?","Wanneer kun je volgens jou het best naar Beijing?"],["九月最好，天气不冷也不热。","Jiǔ yuè zuì hǎo, tiānqì bù lěng yě bú rè.","September is het best, niet koud en niet heet."],["我要和你一起去！","Wǒ yào hé nǐ yìqǐ qù!","Ik wil met je mee!"],["好啊，我们去几天？","Hǎo a, wǒmen qù jǐ tiān?","Leuk, hoeveel dagen gaan we?"]],v:"旅游 lǚyóu reizen|觉得 juéde vinden|最 zuì het meest|为什么 wèishénme waarom|运动 yùndòng sporten",g:"要 = willen of moeten. 最 staat vóór een eigenschap of gevoel (最好). 几 vraagt naar een klein aantal.",q:[["九月去北京____好。",["最","几","要","也"],0,"最好 = het best."],["'Hoeveel dagen?'",["什么天","几天","最天","天几"],1,"几 + maatwoord."],["Wanneer is Beijing het best?",["Juni","Januari","September","Mei"],2,"九月 = september."],["我____去北京。(Ik wil)",["最","很","几","要"],3,"要 = willen."]]},
-{t:"我每天六点起床",d:[["你每天几点起床？","Nǐ měi tiān jǐ diǎn qǐchuáng?","Hoe laat sta je elke dag op?"],["我每天六点起床。","Wǒ měi tiān liù diǎn qǐchuáng.","Ik sta elke dag om zes uur op."],["你是不是去跑步？","Nǐ shì bu shì qù pǎobù?","Ga je hardlopen?"],["对，我身体很好。","Duì, wǒ shēntǐ hěn hǎo.","Ja, ik ben heel fit."]],v:"起床 qǐchuáng opstaan|每 měi elk|跑步 pǎobù hardlopen|身体 shēntǐ lichaam|生病 shēngbìng ziek zijn",g:"是不是 vraagt om bevestiging. 每 + tijdwoord = elke. 多 + bijvoeglijk naamwoord vraagt naar de mate: 多大 (hoe oud).",q:[["____天 = elke dag",["多","每","是","都"],1,"每天."],["Juiste zin:",["我起床六点","起床我六点","我六点起床","我起六点床"],2,"Tijd staat vóór het werkwoord."],["'Jij bent student, toch?'",["你是不是学生？","你是学生不是吗么？","你不学生是？","是你学生不？"],0,"是不是."],["Hoe laat staat spreker 2 op?",["五点","七点","八点","六点"],3,"六点."]]},
-{t:"左边那个红色的是我的",d:[["这个杯子是你的吗？","Zhège bēizi shì nǐ de ma?","Is deze beker van jou?"],["不是，左边那个红色的是我的。","Bú shì, zuǒbian nàge hóngsè de shì wǒ de.","Nee, die rode links is van mij."],["你看一下，这个真漂亮！","Nǐ kàn yíxià, zhège zhēn piàoliang!","Kijk eens, deze is echt mooi!"],["那是我姐姐的。","Nà shì wǒ jiějie de.","Die is van mijn zus."]],v:"左边 zuǒbian links|红色 hóngsè rood|杯子 bēizi beker|手表 shǒubiǎo horloge|漂亮 piàoliang mooi",g:"的 kan een zelfstandig naamwoord vervangen: 红色的 = de rode. Werkwoord + 一下 = even. 真 = echt.",q:[["'De rode is van mij.'",["红色是我","红色的是我的","我的是红色吗","红是的我"],1,"的 vervangt het zelfstandig naamwoord."],["你看____。(even)",["一下","真","的","左"],0,"看一下."],["Van wie is de mooie beker?",["Spreker 1","Moeder","De zus","Niemand"],2,"姐姐的."],["左边 betekent",["rechts","boven","achter","links"],3,"左 = links."]]},
-{t:"这个工作是他帮我介绍的",d:[["生日快乐！这是送你的。","Shēngrì kuàilè! Zhè shì sòng nǐ de.","Gefeliciteerd! Dit is voor jou."],["谢谢！你是在哪儿买的？","Xièxie! Nǐ shì zài nǎr mǎi de?","Dank je! Waar heb je het gekocht?"],["是在网上买的。","Shì zài wǎngshàng mǎi de.","Online gekocht."],["我们认识的时候，你已经工作了。","Wǒmen rènshi de shíhou, nǐ yǐjīng gōngzuò le.","Toen we elkaar leerden kennen, werkte je al."]],v:"生日 shēngrì verjaardag|送 sòng geven|介绍 jièshào voorstellen, aanraden|时候 shíhou moment|已经 yǐjīng al",g:"是……的 benadrukt wanneer, waar, hoe of door wie iets (al) gebeurd is. ……的时候 = toen / wanneer. 已经 = al.",q:[["我是坐火车来____。",["了","的","吗","过"],1,"是……的."],["'al' is",["时候","送","已经","介绍"],2,"已经."],["Waar is het cadeau gekocht?",["Online","Op de markt","In Beijing","Op school"],0,"网上."],["'Toen ik klein was'",["时候我小","我的时候小","小时候的我吗","我小的时候"],3,"Zin + 的时候."]]},
-{t:"就买这件吧",d:[["这件衣服怎么样？","Zhè jiàn yīfu zěnmeyàng?","Wat vind je van dit kledingstuk?"],["还可以，不过有点儿大。","Hái kěyǐ, búguò yǒudiǎnr dà.","Gaat wel, maar een beetje groot."],["那件小一点儿。","Nà jiàn xiǎo yìdiǎnr.","Dat daar is iets kleiner."],["好，就买那件吧。","Hǎo, jiù mǎi nà jiàn ba.","Goed, dan koop ik dat."]],v:"件 jiàn maatwoord kleding|衣服 yīfu kleding|不过 búguò maar|有点儿 yǒudiǎnr een beetje|就 jiù dan",g:"就……吧 = dan maar. 还 kan 'redelijk' betekenen (还可以). 有点儿 staat vóór de eigenschap, 一点儿 erachter.",q:[["这件____贵。",["一点儿","就","有点儿","还是"],2,"有点儿 vóór het bijvoeglijk naamwoord."],["'iets kleiner'",["小一点儿","一点儿小","有点儿小一","小有点儿"],0,"Eigenschap + 一点儿."],["Waarom niet het eerste kledingstuk?",["Te duur","Te klein","Verkeerde kleur","Te groot"],3,"有点儿大."],["两____衣服",["个斤","件","本","只"],1,"件 voor bovenkleding."]]},
-{t:"你怎么不吃了",d:[["你怎么不吃了？","Nǐ zěnme bù chī le?","Waarom eet je niet meer?"],["因为我最近太胖了。","Yīnwèi wǒ zuìjìn tài pàng le.","Omdat ik de laatste tijd te zwaar ben."],["可是你个个星期都运动啊。","Kěshì nǐ gègè xīngqī dōu yùndòng a.","Maar je sport toch elke week."],["好吧，那我吃一点儿水果。","Hǎo ba, nà wǒ chī yìdiǎnr shuǐguǒ.","Oké, dan neem ik wat fruit."]],v:"怎么 zěnme hoe, waarom|因为 yīnwèi omdat|所以 suǒyǐ dus|水果 shuǐguǒ fruit|最近 zuìjìn de laatste tijd",g:"怎么 + ontkenning = hoe komt het dat. Een herhaald maatwoord betekent 'elk': 件件. 因为……，所以…… = omdat…, (dus)….",q:[["因为下雨，____我不去。",["可是","怎么","所以","最近"],2,"因为……所以……"],["'Waarom kom je niet?'",["你怎么不来？","你不来怎么样？","怎么你来不？","你什么不来？"],0,"怎么 vóór 不."],["件件 betekent",["twee stuks","één stuk","geen","elk stuk"],3,"Herhaling = elk."],["Wat neemt spreker 2 toch?",["Rijst","Fruit","Noedels","Niets"],1,"水果."]]}];
-L.push(
-{t:"你家离公司远吗",d:[["你家离公司远吗？","Nǐ jiā lí gōngsī yuǎn ma?","Woon je ver van het bedrijf?"],["很远，坐公共汽车要一个小时。","Hěn yuǎn, zuò gōnggòng qìchē yào yí gè xiǎoshí.","Heel ver, met de bus een uur."],["那你几点出门？","Nà nǐ jǐ diǎn chū mén?","Hoe laat ga je dan de deur uit?"],["七点就走了，路上还很慢呢。","Qī diǎn jiù zǒu le, lùshang hái hěn màn ne.","Al om zeven uur, en onderweg gaat het ook nog langzaam."]],g:"A 离 B + 远/近 geeft afstand aan. 就 = al (vroeg). 还……呢 benadrukt dat iets nog zo is.",q:[["学校____我家很近。",["从","离","往","对"],1,"Afstand: 离."],["'Al om zes uur'",["六点才","就六点","六点就","六点还"],2,"Tijd + 就."],["Hoe gaat spreker 2 naar het werk?",["Met de bus","Met de fiets","Lopend","Met de trein"],0,"公共汽车."],["远 is het tegenovergestelde van",["快","高","慢","近"],3,"近 = dichtbij."]]},
-{t:"让我想想再告诉你",d:[["晚上一起吃饭，好吗？","Wǎnshang yìqǐ chī fàn, hǎo ma?","Vanavond samen eten, goed?"],["让我想想再告诉你。","Ràng wǒ xiǎngxiang zài gàosu nǐ.","Laat me even denken, dan zeg ik het je."],["你有什么事情？","Nǐ yǒu shénme shìqing?","Wat heb je te doen?"],["我要找一下我的手表。","Wǒ yào zhǎo yíxià wǒ de shǒubiǎo.","Ik moet mijn horloge even zoeken."]],g:"……，好吗？ is een voorstel. 让 + persoon + werkwoord = iemand laten. Verdubbeld werkwoord (想想) = even. 再 = daarna.",q:[["____我看看。",["给","对","让","从"],2,"让我 = laat mij."],["想想 betekent",["even nadenken","veel denken","niet denken","twee keer komen"],0,"Verdubbeling = even."],["Wat zoekt spreker 2?",["Telefoon","Krant","Ticket","Horloge"],3,"手表."],["你想想____告诉我。",["就是","再","还","吗"],1,"Eerst denken, daarna 再."]]},
-{t:"题太多，我没做完",d:[["昨天的考试怎么样？","Zuótiān de kǎoshì zěnmeyàng?","Hoe ging het examen gisteren?"],["题太多，我没做完。","Tí tài duō, wǒ méi zuòwán.","Te veel opgaven, ik kreeg ze niet af."],["第一个问题你懂了吗？","Dì yī gè wèntí nǐ dǒng le ma?","Snapte je de eerste vraag?"],["懂了，可是我从第三个就做错了。","Dǒng le, kěshì wǒ cóng dì sān gè jiù zuòcuò le.","Ja, maar vanaf de derde deed ik het fout."]],g:"Werkwoord + 完/懂/错 geeft het resultaat. Ontkennen met 没. 从 = vanaf. 第 maakt een rangtelwoord.",q:[["我没做____。(niet af)",["错","懂","从","完"],3,"做完 = afmaken."],["'de tweede'",["二第个","第二个","个第二","两第个"],1,"第 + getal."],["Waarom was het niet af?",["Te veel opgaven","Te laat","Ziek","Pen kwijt"],0,"题太多."],["____八点开始。(vanaf)",["往","对","从","离"],2,"从 = vanaf."]]},
-{t:"别找了，手机在桌子上呢",d:[["我的手机呢？","Wǒ de shǒujī ne?","Waar is mijn telefoon?"],["别找了，在桌子上呢。","Bié zhǎo le, zài zhuōzi shang ne.","Zoek maar niet meer, hij ligt op tafel."],["谢谢，你对我真好。","Xièxie, nǐ duì wǒ zhēn hǎo.","Dank je, je bent echt lief voor me."],["快去洗手，我们正在等你吃西瓜。","Kuài qù xǐ shǒu, wǒmen zhèngzài děng nǐ chī xīguā.","Was snel je handen, we wachten met de watermeloen."]],g:"别……了 = hou op met. 对 + persoon + 好 = goed zijn voor iemand. 正在 = bezig met.",q:[["____说话了！",["别","没","不是","正在"],0,"别……了."],["他____我很好。",["从","给","对","离"],2,"对我很好."],["Waar ligt de telefoon?",["Onder het bed","In de tas","In de auto","Op tafel"],3,"桌子上."],["'Ik ben aan het wassen'",["我洗正在","我正在洗","正在我洗了吗","我洗了正"],1,"正在 vóór het werkwoord."]]},
-{t:"他比我大三岁",d:[["右边唱歌的男孩儿是谁？","Yòubian chàng gē de nánháir shì shéi?","Wie is de zingende jongen rechts?"],["他姓王，比我大三岁。","Tā xìng Wáng, bǐ wǒ dà sān suì.","Hij heet Wang, hij is drie jaar ouder dan ik."],["他去年也在这儿吗？","Tā qùnián yě zài zhèr ma?","Was hij hier vorig jaar ook?"],["可能不在。","Kěnéng bú zài.","Waarschijnlijk niet."]],g:"A 比 B + eigenschap (+ verschil). Een werkwoordgroep + 的 bepaalt een zelfstandig naamwoord. 可能 = misschien.",q:[["苹果____西瓜便宜。",["离","比","对","从"],1,"Vergelijking."],["'3 jaar ouder dan ik'",["大我比三岁","比我三岁大","我比大三岁","比我大三岁"],3,"比 + B + eigenschap + verschil."],["Wat doet de jongen?",["Zingen","Dansen","Zwemmen","Lezen"],0,"唱歌."],["可能 betekent",["zeker","nooit","misschien","moeten"],2,"Misschien."]]},
-{t:"你穿得太少了",d:[["外面下雪了，你穿得太少了。","Wàimian xià xuě le, nǐ chuān de tài shǎo le.","Het sneeuwt buiten, je bent te dun gekleed."],["没关系，我不冷。","Méi guānxi, wǒ bù lěng.","Geeft niet, ik heb het niet koud."],["今天零下五度，比昨天冷得多。","Jīntiān língxià wǔ dù, bǐ zuótiān lěng de duō.","Het is min vijf, veel kouder dan gisteren."],["那我进去穿衣服。","Nà wǒ jìnqu chuān yīfu.","Dan ga ik naar binnen iets aantrekken."]],g:"Werkwoord + 得 + eigenschap beschrijft hoe iets gebeurt. 比……+ eigenschap + 得多 = veel meer.",q:[["他跑____很快。",["的","着","得","过"],2,"得 voor de graad."],["'veel kouder'",["冷得多","多冷得","很比冷","冷多很"],0,"得多."],["Hoe koud is het?",["+5","0","-15","-5"],3,"零下五度."],["进 betekent",["uitgaan","binnengaan","aankomen","wachten"],1,"进."]]},
-{t:"门开着呢",d:[["请问，宾馆怎么走？","Qǐngwèn, bīnguǎn zěnme zǒu?","Hoe loop ik naar het hotel?"],["从这儿一直往前走。","Cóng zhèr yìzhí wǎng qián zǒu.","Vanaf hier rechtdoor."],["是不是那个开着门的？","Shì bu shì nàge kāizhe mén de?","Is het dat met de open deur?"],["对，你不是去过吗？","Duì, nǐ bú shì qùguo ma?","Ja, je was er toch al geweest?"]],g:"着 = een voortdurende toestand. 往 + richting. 不是……吗？ = toch wel…?",q:[["门开____呢。",["得","过","着","完"],2,"Toestand: 着."],["____前走。",["往","对","比","让"],0,"往前."],["'Jij bent toch leraar?'",["你是老师不？","你不老师吗是？","老师你没是？","你不是老师吗？"],3,"不是……吗."],["Wat zoekt spreker 1?",["Station","Hotel","School","Luchthaven"],1,"宾馆."]]},
-{t:"你看过那个电影吗",d:[["你看过那个电影吗？","Nǐ kànguo nàge diànyǐng ma?","Heb je die film ooit gezien?"],["看过两次，很有意思。","Kànguo liǎng cì, hěn yǒu yìsi.","Twee keer, erg leuk."],["虽然是晴天，但是我想看电影。","Suīrán shì qíngtiān, dànshì wǒ xiǎng kàn diànyǐng.","Hoewel het zonnig is, wil ik een film kijken."],["好，看完我们再去玩儿。","Hǎo, kànwán wǒmen zài qù wánr.","Goed, daarna gaan we iets leuks doen."]],g:"Werkwoord + 过 = ooit gedaan. Getal + 次 = aantal keer. 虽然……，但是…… = hoewel…, toch….",q:[["我去____北京。(ooit)",["着","过","得","完"],1,"过 = ervaring."],["虽然很累，____我很快乐。",["所以","因为","但是","就"],2,"虽然……但是."],["Hoe vaak is de film gezien?",["Twee keer","Eén keer","Drie keer","Nooit"],0,"两次."],["'Drie keer gelezen'",["三次看过","看三过次","次三看过","看过三次"],3,"Werkwoord + 过 + keer."]]},
-{t:"新年就要到了",d:[["新年就要到了！","Xīnnián jiù yào dào le!","Het is bijna nieuwjaar!"],["大家都准备回家了。","Dàjiā dōu zhǔnbèi huí jiā le.","Iedereen maakt zich klaar om naar huis te gaan."],["你买火车票了吗？","Nǐ mǎi huǒchē piào le ma?","Heb je al een treinkaartje?"],["买了，我和妹妹一月三十日走。","Mǎi le, wǒ hé mèimei yī yuè sānshí rì zǒu.","Ja, mijn zusje en ik vertrekken 30 januari."]],g:"要……了 / 就要……了 = staat op het punt te. 都……了 benadrukt dat iets al zover is.",q:[["火车就要开____。",["着","过","得","了"],3,"就要……了."],["大家 betekent",["grote huizen","iedereen","familie","niemand"],1,"大家."],["Hoe reizen ze?",["Vliegtuig","Bus","Trein","Fiets"],2,"火车票."],["'Het gaat bijna regenen'",["要下雨了","下雨过了","下着雨过","雨下得了要"],0,"要……了."]]});
-const MORE=[
-[["旅游 betekent",["zwemmen","reizen","dansen","rusten"],1,"旅游 = reizen."],["我们____去吧。(samen)",["一起","已经","一下","一直"],0,"一起."],["'Waarom?'",["怎么样","什么","为什么","多少"],2,"为什么."],["我喜欢踢____。",["篮球","游泳","跑步","足球"],3,"踢 gebruik je bij voetbal."]],
-[["生病 betekent",["opstaan","hardlopen","ziek worden","uitrusten"],2,"生病."],["我累了，要____。",["休息","知道","起床","跑步"],0,"休息 = uitrusten."],["'medicijn'",["水","药","菜","茶"],1,"药."],["他很____，没有时间。",["高","白","新","忙"],3,"忙 = druk."]],
-[["'krant'",["手表","房间","牛奶","报纸"],3,"报纸."],["旁边 betekent",["naast","boven","ver","binnen"],0,"旁边."],["我喜欢这个____，很红。",["时间","颜色","丈夫","身体"],1,"颜色 = kleur."],["一千 is",["10","100","1000","10.000"],2,"千 = duizend."]],
-[["开始 betekent",["eindigen","vragen","geven","beginnen"],3,"开始."],["'twee personen'",["两个人","二个人","两人个","个两人"],0,"Vóór een maatwoord: 两."],["生日____！",["非常","快乐","已经","介绍"],1,"生日快乐."],["我可以____你一个问题吗？",["给","长","问","开"],2,"问 = vragen."]],
-[["考试 betekent",["koffie","betekenis","examen","vis"],2,"考试."],["我____去北京。(van plan)",["准备","可以","就","对"],0,"准备."],["'koffie'",["牛奶","咖啡","茶","米饭"],1,"咖啡."],["这个字是什么____？",["事情","时间","颜色","意思"],3,"意思 = betekenis."]],
-[["游泳 betekent",["basketballen","zingen","zwemmen","dansen"],2,"游泳."],["'noedels'",["面条","米饭","鸡蛋","西瓜"],0,"面条."],["羊肉 is",["vis","schapenvlees","kip","ei"],1,"羊 = schaap."],["请开____。(de deur)",["路","课","票","门"],3,"门 = deur."]],
-[["机场 betekent",["station","klaslokaal","luchthaven","bedrijf"],2,"机场."],["他走得很____。(langzaam)",["慢","快","远","近"],0,"慢."],["'een uur'",["一个时间","一个小时","一点钟","一个分钟"],1,"小时 = uur (duur)."],["学生在____上课。",["公司","机场","路","教室"],3,"教室 = klaslokaal."]],
-[["告诉 betekent",["wachten","zoeken","vertellen","laten"],2,"告诉."],["请____一下。(wacht even)",["等","找","让","黑"],0,"等 = wachten."],["白 is het tegenovergestelde van",["红","黑","贵","新"],1,"黑 = zwart."],["'ober'",["丈夫","孩子","哥哥","服务员"],3,"服务员."]],
-[["希望 betekent",["dansen","begrijpen","hopen","werken"],2,"希望."],["你说得对，没____。",["错","完","从","题"],0,"没错 = klopt."],["他每天八点____。(naar werk)",["跳舞","上班","问题","第一"],1,"上班."],["懂 betekent",["vragen","maken","opgave","begrijpen"],3,"懂."]],
-[["西瓜 is een",["appel","ei","watermeloen","vis"],2,"西瓜."],["'oudere broer'",["哥哥","弟弟","姐姐","妹妹"],0,"哥哥."],["请____我一下。(help)",["别","帮助","洗","课"],1,"帮助."],["'mobiele telefoon'",["手表","电视","电脑","手机"],3,"手机."]],
-[["便宜 betekent",["duur","nieuw","goedkoop","ver"],2,"便宜."],["您贵____？(achternaam)",["姓","名","叫","是"],0,"您贵姓？"],["去年 betekent",["volgend jaar","vorig jaar","dit jaar","gisteren"],1,"去年."],["孩子 betekent",["man","vrouw","leraar","kind"],3,"孩子."]],
-[["'jongere broer'",["哥哥","姐姐","弟弟","妹妹"],2,"弟弟."],["妻子 betekent",["echtgenote","echtgenoot","dochter","moeder"],0,"妻子."],["'sneeuw'",["雨","雪","晴","阴"],1,"雪."],["请____！(kom binnen)",["出","近","穿","进"],3,"请进."]],
-[["宾馆 betekent",["restaurant","school","hotel","winkel"],2,"宾馆."],["'potlood'",["铅笔","报纸","手表","票"],0,"铅笔."],["她在____。(lachen)",["唱","笑","走","看"],1,"笑."],["路口 betekent",["snelweg","brug","voetpad","kruispunt"],3,"路口."]],
-[["晴 betekent",["bewolkt","regenachtig","zonnig","koud"],2,"晴."],["'honderd'",["百","千","十","零"],0,"百."],["我们去公园____儿。",["完","玩","晚","往"],1,"玩儿."],["虽然下雨，但是他____去跑步。",["别","因为","所以","还是"],3,"还是 = toch."]],
-[["阴 betekent",["zonnig","sneeuw","bewolkt","warm"],2,"阴."],["'treinstation'",["火车站","机场","汽车站","路口"],0,"火车站."],["'jongere zus'",["姐姐","妹妹","弟弟","妻子"],1,"妹妹."],["他比我____高。(nog)",["都","就","要","更"],3,"更 = nog meer."]]];
-L.forEach((l,k)=>l.q.push(...MORE[k]));
-const FB=[["最 staat vóór 好: 最好 = het best.","几 vraagt \"hoeveel\".","要 is \"willen\" en hoort vóór een werkwoord.","也 = ook, dat zegt niet \"het best\"."],["几 + maatwoord 天 = hoeveel dagen.","什么天 bestaat zo niet; 什么 = wat.","最 = meest, geen vraagwoord.","De volgorde is omgedraaid: eerst 几, dan 天."],["九月 = 九 (9) + 月 (maand), dus september.","Juni is 六月.","Januari is 一月.","Mei is 五月."],["要 + werkwoord = willen: 我要去.","很 = heel, past niet bij een werkwoord als 去.","最 = meest; dat drukt geen wens uit.","几 = hoeveel."],["旅游 (lǚyóu) = reizen.","Zwemmen is 游泳: let op, 游 lijkt erop.","Dansen is 跳舞.","Uitrusten is 休息."],["一起 = samen, vóór het werkwoord.","已经 = al.","一下 = even, en staat ná het werkwoord.","一直 = steeds of rechtdoor."],["为什么 (wèi shénme) = waarom.","怎么样 = hoe is het, wat vind je.","什么 alleen = wat.","多少 = hoeveel."],["踢 = schoppen, dus 踢足球.","Bij basketbal gebruik je 打.","跑步 is zelf al een werkwoord.","游泳 is zelf al een werkwoord."],["每天 = elke dag.","多 vraagt naar de mate of betekent veel.","是 = zijn.","都 = allemaal, staat ná het onderwerp of tijdwoord."],["Tijd komt in het Chinees vóór de actie: 我六点起床.","De tijd staat hier achter het werkwoord.","Het onderwerp 我 hoort vooraan.","起床 is hier uit elkaar getrokken."],["是不是 vraagt om bevestiging.","吗 en 么 samen aan het eind kan niet.","是 hoort niet achteraan en 不 niet vóór 学生.","是你 vooraan en 不 achteraan klopt niet."],["De dialoog zegt 六点: zes uur.","五点 is vijf uur.","七点 is zeven uur.","八点 is acht uur."],["生病 = ziek worden (病 = ziekte).","Opstaan is 起床.","Hardlopen is 跑步.","Uitrusten is 休息."],["休息 = uitrusten, logisch als je moe bent.","知道 = weten.","起床 = opstaan.","跑步 = hardlopen, niet handig als je moe bent."],["药 (yào) = medicijn.","水 = water.","菜 = gerecht of groente.","茶 = thee."],["忙 = druk, daarom geen tijd.","高 = lang.","白 = wit.","新 = nieuw."],["的 vervangt het zelfstandig naamwoord: 红色的 = de rode.","Zonder 的 blijft \"rood\" zonder \"de ...\", en 我 mist 的.","Dit zegt \"de mijne is rood\" als vraag.","De woordvolgorde is omgedraaid."],["看一下 = even kijken.","真 = echt, en staat vóór een eigenschap.","的 geeft bezit aan.","左 = links."],["姐姐的 = van de (oudere) zus.","Spreker 1 vraagt alleen naar de eerste beker.","Moeder (妈妈) komt niet voor.","那是我姐姐的 noemt wel een eigenaar."],["左 = links, 边 = kant.","Rechts is 右边.","Boven is 上面.","Achter is 后面."],["报纸 = krant.","手表 = horloge.","房间 = kamer.","牛奶 = melk."],["旁边 = naast.","Boven is 上面.","远 = ver.","里 = binnen."],["颜色 = kleur; rood is een kleur.","时间 = tijd.","丈夫 = echtgenoot.","身体 = lichaam."],["千 (qiān) = duizend.","10 is 十.","100 is 百.","10.000 is 万."],["是……的 benadrukt hoe je kwam.","了 sluit niet de 是-constructie af.","吗 maakt er een vraag van.","过 = ooit, past niet bij 是……的."],["已经 = al.","时候 = moment.","送 = geven.","介绍 = voorstellen."],["网上 = online.","市场 (markt) komt niet voor.","北京 komt niet voor.","学校 komt niet voor."],["的时候 komt áchter de zin: 我小的时候.","时候 staat hier vooraan.","的时候 moet na 小 staan.","吗 maakt er een vraag van."],["开始 = beginnen.","Eindigen is 完.","Vragen is 问.","Geven is 给."],["Vóór een maatwoord gebruik je 两.","二 gebruik je bij tellen, niet vóór 个.","个 hoort direct na het getal.","Het getal hoort vóór 个."],["生日快乐 = fijne verjaardag.","非常 = heel erg.","已经 = al.","介绍 = voorstellen."],["问 = vragen.","给 = geven.","长 = lang.","开 = openen."],["有点儿 staat vóór de eigenschap: 有点儿贵.","一点儿 staat erachter: 贵一点儿.","就 = dan.","还是 = of."],["一点儿 achter de eigenschap = iets meer: 小一点儿.","一点儿 hoort ná 小.","有点儿 hoort vóór 小, zonder 一.","有点儿 kan niet ná 小."],["有点儿大 = een beetje groot.","贵 (duur) wordt niet genoemd.","Het was juist te groot, niet te klein.","De kleur wordt niet genoemd."],["件 is het maatwoord voor bovenkleding.","个 is algemeen, 斤 is een gewicht.","本 is voor boeken.","只 is voor dieren."],["准备 = van plan zijn.","考试 = examen.","Koffie is 咖啡.","鱼 = vis."],["准备 + werkwoord = van plan zijn.","可以 = mogen of niet slecht.","就 = dan.","对 = tegenover."],["咖啡 (kāfēi) klinkt als koffie.","牛奶 = melk.","茶 = thee.","米饭 = rijst."],["意思 = betekenis.","事情 = zaak.","时间 = tijd.","颜色 = kleur."],["因为……所以…… = omdat ..., (dus) ...","可是 = maar, past niet na 因为 voor het gevolg.","怎么 = hoe of waarom.","最近 = de laatste tijd."],["怎么 + 不 = hoe komt het dat niet.","怎么样 = hoe is het, en hoort niet hier.","怎么 moet vóór 不 staan.","什么 = wat, niet waarom."],["Een herhaald maatwoord betekent elk.","Twee stuks is 两件.","Eén stuk is 一件.","\"Geen\" vraagt een ontkenning."],["水果 = fruit.","米饭 (rijst) wordt niet genoemd.","Noedels (面条) worden niet genoemd.","Spreker 2 zegt 吃一点儿, dus wel iets."],["游泳 = zwemmen.","Basketballen is 打篮球.","Zingen is 唱歌.","Dansen is 跳舞."],["面条 = noedels.","米饭 = rijst.","鸡蛋 = ei.","西瓜 = watermeloen."],["羊肉 = 羊 (schaap) + 肉 (vlees).","Vis is 鱼.","Kip is 鸡肉.","Ei is 鸡蛋."],["门 = deur.","路 = weg.","课 = les.","票 = kaartje."],["离 geeft de afstand tussen twee plaatsen.","从 = vanaf, voor een vertrekpunt.","往 = richting.","对 = tegenover."],["Tijd + 就 = al zo vroeg.","才 betekent \"pas\", en staat na de tijd.","就 komt ná de tijd.","还 = nog, niet \"al\"."],["De bus (公共汽车) duurt een uur.","Een fiets komt niet voor.","走 betekent hier \"vertrekken\".","Een trein komt niet voor."],["近 = dichtbij, het tegendeel van 远.","快 = snel.","高 = hoog.","慢 = langzaam."],["机场 = luchthaven.","Station is 火车站.","Klaslokaal is 教室.","Bedrijf is 公司."],["慢 = langzaam.","快 = snel, het tegendeel.","远 = ver, dat is afstand.","近 = dichtbij."],["小时 = uur als tijdsduur.","时间 = tijd in het algemeen.","一点钟 = één uur 's middags of 's nachts, een tijdstip.","分钟 = minuut."],["教室 = klaslokaal.","公司 = bedrijf.","机场 = luchthaven.","路 = weg."],["让我看看 = laat mij eens kijken.","给 = geven aan.","对 = tegenover.","从 = vanaf."],["Een verdubbeld werkwoord = even doen.","Verdubbelen maakt het juist korter of lichter.","Er staat geen ontkenning.","\"Komen\" is 来."],["手表 = horloge.","De telefoon (手机) wordt niet genoemd.","De krant (报纸) wordt niet genoemd.","Een ticket (票) wordt niet genoemd."],["再 = daarna: eerst denken, dan zeggen.","就是 = juist, namelijk.","还 = nog.","吗 is een vraagpartikel voor het zinseinde."],["告诉 = vertellen.","Wachten is 等.","Zoeken is 找.","Laten is 让."],["等一下 = wacht even.","找 = zoeken.","让 = laten.","黑 = zwart."],["黑 = zwart, tegenover 白.","红 = rood.","贵 = duur.","新 = nieuw."],["服务员 = ober of bediende.","丈夫 = echtgenoot.","孩子 = kind.","哥哥 = oudere broer."],["做完 = af krijgen.","做错 = fout doen.","懂 = begrijpen.","从 = vanaf."],["第 + getal + maatwoord = rangtelwoord.","第 moet vóór het getal.","Het getal hoort vóór 个.","两 gebruik je voor aantallen, niet na 第 en niet in deze volgorde."],["题太多 = te veel opgaven.","Te laat komen wordt niet genoemd.","Ziek zijn wordt niet genoemd.","Een pen wordt niet genoemd."],["从 = vanaf, ook bij tijd.","往 = richting.","对 = tegenover.","离 = verwijderd van (afstand)."],["希望 = hopen.","Dansen is 跳舞.","Begrijpen is 懂.","Werken is 上班."],["没错 = niet fout, dus: klopt.","完 = af.","从 = vanaf.","题 = opgave."],["上班 = naar het werk gaan.","跳舞 = dansen.","问题 = vraag.","第一 = eerste."],["懂 = begrijpen.","Vragen is 问.","Maken is 做.","Opgave is 题."],["别……了 = hou op met.","没 ontkent iets uit het verleden, geen bevel.","不是 = is niet.","正在 = bezig met."],["对 + persoon + 很好 = goed zijn voor iemand.","从 = vanaf.","给 = geven aan.","离 = verwijderd van."],["桌子上 = op de tafel.","Onder het bed is 床下.","Een tas komt niet voor.","Een auto komt niet voor."],["正在 staat vóór het werkwoord.","正在 kan niet ná het werkwoord.","吗 maakt er een vraag van en 了 past niet.","了 正 achteraan bestaat niet."],["西瓜 = watermeloen.","Appel is 苹果.","Vis is 鱼.","Ei is 鸡蛋."],["哥哥 = oudere broer.","弟弟 = jongere broer.","姐姐 = oudere zus.","妹妹 = jongere zus."],["帮助 = helpen.","别 = niet doen.","洗 = wassen.","课 = les."],["手机 = 手 (hand) + 机 (toestel).","手表 = horloge.","电视 = televisie.","电脑 = computer."],["比 vergelijkt: A 比 B goedkoper.","离 = afstand.","对 = tegenover.","从 = vanaf."],["Volgorde: 比 + 我 + 大 + 三岁.","比 moet direct vóór 我.","Het verschil 三岁 komt achteraan.","我 moet direct na 比."],["唱歌 = zingen.","Dansen is 跳舞.","Zwemmen is 游泳.","Lezen is 看书."],["可能 = misschien, waarschijnlijk.","Zeker is 一定.","Nooit wordt anders gezegd, met een ontkenning.","Moeten is 要."],["便宜 = goedkoop.","Duur is 贵.","Nieuw is 新.","Ver is 远."],["您贵姓 is de beleefde vraag naar de achternaam.","名 = voornaam, zo vraag je het niet.","叫 = heten, maar niet na 贵.","是 = zijn."],["去年 = 去 (voorbij) + 年 (jaar).","Volgend jaar is 明年.","Dit jaar is 今年.","Gisteren is 昨天."],["孩子 = kind.","Man is 男人.","Vrouw is 女人.","Leraar is 老师."],["得 verbindt werkwoord en beoordeling: 跑得快.","的 geeft bezit aan.","着 = toestand.","过 = ooit."],["Eigenschap + 得多 = veel meer.","多 hoort achteraan.","很 gebruik je niet in een 比-zin.","得 moet na 冷 en vóór 多."],["零下五度 = vijf graden onder nul.","Dan zou er geen 零下 staan.","零 hoort bij 零下, \"onder nul\".","十五 (15) wordt niet gezegd."],["进 = binnengaan.","Uitgaan is 出.","Aankomen is 到.","Wachten is 等."],["弟弟 = jongere broer.","哥哥 = oudere broer.","姐姐 = oudere zus.","妹妹 = jongere zus."],["妻子 = echtgenote.","Echtgenoot is 丈夫.","Dochter is 女儿.","Moeder is 妈妈."],["雪 = sneeuw, met het regenteken 雨 bovenin.","雨 = regen.","晴 = zonnig.","阴 = bewolkt."],["请进 = kom binnen.","出 = naar buiten.","近 = dichtbij, klinkt hetzelfde als 进.","穿 = aantrekken."],["着 geeft aan dat de deur open staat.","得 = voor graad.","过 = ooit.","完 = af."],["往前 = naar voren.","对 = tegenover.","比 = dan.","让 = laten."],["不是……吗 = je bent toch ...?","不 achteraan zonder 是不是 klopt niet hier.","De woordvolgorde is door elkaar.","没 ontkent 是 niet."],["宾馆 = hotel.","Station is 火车站.","School is 学校.","Luchthaven is 机场."],["宾馆 = hotel.","Restaurant is 饭馆.","School is 学校.","Winkel is 商店."],["铅笔 = potlood.","报纸 = krant.","手表 = horloge.","票 = kaartje."],["笑 = lachen.","唱 = zingen.","走 = lopen.","看 = kijken."],["路口 = 路 (weg) + 口 (opening): kruispunt.","Snelweg is 高速公路.","Brug is 桥.","Voetpad is iets anders: 口 wijst op een punt."],["过 = ervaring: ooit gedaan.","着 = toestand.","得 = graad.","完 = af."],["虽然 hoort bij 但是.","所以 hoort bij 因为.","因为 = omdat.","就 = dan."],["看过两次 = twee keer gezien.","一次 is één keer.","三次 is drie keer.","Spreker 2 zegt dat hij hem al zag."],["Werkwoord + 过 + aantal + 次.","Het aantal hoort ná het werkwoord.","过 moet direct na 看.","次 hoort na het getal."],["晴 = zonnig (日 = zon).","Bewolkt is 阴.","Regen is 下雨.","Koud is 冷."],["百 = honderd.","千 = duizend.","十 = tien.","零 = nul."],["玩儿 = plezier maken.","完 klinkt gelijk maar betekent af.","晚 = laat.","往 = richting."],["还是 = toch, ondanks de regen.","别 = niet doen.","因为 geeft een reden.","所以 past niet na 但是他."],["就要……了 = staat op het punt.","着 = toestand.","过 = ooit.","得 = graad."],["大家 = iedereen.","Grote huizen is 大房子.","Familie is 家人.","Niemand is 没有人."],["火车票 = treinkaartje.","Vliegtuig is 飞机.","Bus is 公共汽车.","Fiets is 自行车."],["要下雨了 = het gaat regenen.","过了 = het is voorbij.","着过 kan niet samen.","得了要 is door elkaar."],["阴 = bewolkt (月-kant, weinig zon).","Zonnig is 晴.","Sneeuw is 下雪.","Warm is 热."],["火车站 = trein (火车) + station (站).","机场 = luchthaven.","汽车站 = busstation.","路口 = kruispunt."],["妹妹 = jongere zus.","姐姐 = oudere zus.","弟弟 = jongere broer.","妻子 = echtgenote."],["更 = nog meer.","都 = allemaal.","就 = dan.","要 = willen."]];
-const PY={"最":"zuì","好":"hǎo","最好":"zuì hǎo","几":"jǐ","要":"yào","也":"yě","天":"tiān","什么天":"shénme tiān","什么":"shénme","九月":"jiǔ yuè","九":"jiǔ","月":"yuè","六月":"liù yuè","一月":"yī yuè","五月":"wǔ yuè","我要去":"wǒ yào qù","很":"hěn","去":"qù","旅游":"lǚyóu","游泳":"yóu yǒng","游":"yóu","跳舞":"tiào wǔ","休息":"xiūxi","一起":"yìqǐ","已经":"yǐjīng","一下":"yíxià","一直":"yìzhí","为什么":"wèi shénme","怎么样":"zěnmeyàng","多少":"duōshao","踢":"tī","踢足球":"tī zúqiú","打":"dǎ","跑步":"pǎo bù","每天":"měi tiān","多":"duō","是":"shì","都":"dōu","我六点起床":"wǒ liù diǎn qǐ chuáng","我":"wǒ","起床":"qǐ chuáng","是不是":"shì bu shì","吗":"ma","么":"me","不":"bù","学生":"xuésheng","是你":"shì nǐ","六点":"liù diǎn","五点":"wǔ diǎn","七点":"qī diǎn","八点":"bā diǎn","生病":"shēng bìng","病":"bìng","知道":"zhīdào","药":"yào","水":"shuǐ","菜":"cài","茶":"chá","忙":"máng","高":"gāo","白":"bái","新":"xīn","的":"de","红色的":"hóngsè de","看一下":"kàn yíxià","真":"zhēn","左":"zuǒ","姐姐的":"jiějie de","妈妈":"māma","那是我姐姐的":"nà shì wǒ jiějie de","边":"biān","右边":"yòubian","上面":"shàngmian","后面":"hòumian","报纸":"bàozhǐ","手表":"shǒubiǎo","房间":"fángjiān","牛奶":"niúnǎi","旁边":"pángbiān","远":"yuǎn","里":"lǐ","颜色":"yánsè","时间":"shíjiān","丈夫":"zhàngfu","身体":"shēntǐ","千":"qiān","十":"shí","百":"bǎi","万":"wàn","了":"le","过":"guo","时候":"shíhou","送":"sòng","介绍":"jièshào","网上":"wǎngshàng","市场":"shìchǎng","北京":"Běijīng","学校":"xuéxiào","的时候":"de shíhou","我小的时候":"wǒ xiǎo de shíhou","小":"xiǎo","开始":"kāishǐ","完":"wán","问":"wèn","给":"gěi","两":"liǎng","二":"èr","个":"gè","生日快乐":"shēngrì kuàilè","非常":"fēicháng","长":"cháng","开":"kāi","有点儿":"yǒudiǎnr","有点儿贵":"yǒudiǎnr guì","一点儿":"yìdiǎnr","贵一点儿":"guì yìdiǎnr","就":"jiù","还是":"háishi","小一点儿":"xiǎo yìdiǎnr","一":"yī","有点儿大":"yǒudiǎnr dà","贵":"guì","件":"jiàn","斤":"jīn","本":"běn","只":"zhī","准备":"zhǔnbèi","考试":"kǎoshì","咖啡":"kāfēi","鱼":"yú","可以":"kěyǐ","对":"duì","米饭":"mǐfàn","意思":"yìsi","事情":"shìqing","因为":"yīnwèi","所以":"suǒyǐ","可是":"kěshì","怎么":"zěnme","最近":"zuìjìn","两件":"liǎng jiàn","一件":"yí jiàn","水果":"shuǐguǒ","面条":"miàntiáo","吃一点儿":"chī yìdiǎnr","打篮球":"dǎ lánqiú","唱歌":"chàng gē","鸡蛋":"jīdàn","西瓜":"xīguā","羊肉":"yángròu","羊":"yáng","肉":"ròu","鸡肉":"jīròu","门":"mén","路":"lù","课":"kè","票":"piào","离":"lí","从":"cóng","往":"wǎng","才":"cái","还":"hái","公共汽车":"gōnggòng qìchē","走":"zǒu","近":"jìn","快":"kuài","慢":"màn","机场":"jīchǎng","火车站":"huǒchēzhàn","教室":"jiàoshì","公司":"gōngsī","小时":"xiǎoshí","一点钟":"yì diǎn zhōng","分钟":"fēnzhōng","让我看看":"ràng wǒ kànkan","来":"lái","手机":"shǒujī","再":"zài","就是":"jiùshì","告诉":"gàosu","等":"děng","找":"zhǎo","让":"ràng","等一下":"děng yíxià","黑":"hēi","红":"hóng","服务员":"fúwùyuán","孩子":"háizi","哥哥":"gēge","做完":"zuòwán","做错":"zuòcuò","懂":"dǒng","第":"dì","题太多":"tí tài duō","希望":"xīwàng","上班":"shàng bān","没错":"méi cuò","题":"tí","问题":"wèntí","第一":"dì yī","做":"zuò","别":"bié","没":"méi","不是":"bú shì","正在":"zhèngzài","很好":"hěn hǎo","桌子上":"zhuōzi shang","床下":"chuáng xià","正":"zhèng","苹果":"píngguǒ","弟弟":"dìdi","姐姐":"jiějie","妹妹":"mèimei","帮助":"bāngzhù","洗":"xǐ","手":"shǒu","机":"jī","电视":"diànshì","电脑":"diànnǎo","比":"bǐ","大":"dà","三岁":"sān suì","看书":"kàn shū","可能":"kěnéng","一定":"yídìng","便宜":"piányi","您贵姓":"nín guìxìng","名":"míng","叫":"jiào","去年":"qùnián","年":"nián","明年":"míngnián","今年":"jīnnián","昨天":"zuótiān","男人":"nánrén","女人":"nǚrén","老师":"lǎoshī","得":"de","跑得快":"pǎo de kuài","着":"zhe","得多":"de duō","冷":"lěng","零下五度":"língxià wǔ dù","零下":"língxià","零":"líng","十五":"shíwǔ","进":"jìn","出":"chū","到":"dào","妻子":"qīzi","女儿":"nǚ'ér","雪":"xuě","雨":"yǔ","晴":"qíng","阴":"yīn","请进":"qǐng jìn","穿":"chuān","往前":"wǎng qián","宾馆":"bīnguǎn","饭馆":"fànguǎn","商店":"shāngdiàn","铅笔":"qiānbǐ","笑":"xiào","唱":"chàng","看":"kàn","路口":"lùkǒu","口":"kǒu","高速公路":"gāosù gōnglù","桥":"qiáo","虽然":"suīrán","但是":"dànshì","看过两次":"kànguo liǎng cì","一次":"yí cì","三次":"sān cì","次":"cì","日":"rì","下雨":"xià yǔ","玩儿":"wánr","晚":"wǎn","但是他":"dànshì tā","就要":"jiù yào","大家":"dàjiā","大房子":"dà fángzi","家人":"jiārén","没有人":"méiyǒu rén","火车票":"huǒchē piào","飞机":"fēijī","自行车":"zìxíngchē","要下雨了":"yào xià yǔ le","过了":"guò le","着过":"zhe guo","得了要":"de le yào","下雪":"xià xuě","热":"rè","火车":"huǒchē","站":"zhàn","汽车站":"qìchēzhàn","更":"gèng","几天":"jǐ tiān","足球":"zúqiú","每":"měi","你是不是学生":"nǐ shì bu shì xuésheng","红色的是我的":"hóngsè de shì wǒ de","两个人":"liǎng gè rén","快乐":"kuàilè","你怎么不来":"nǐ zěnme bù lái","六点就":"liù diǎn jiù","一个小时":"yí gè xiǎoshí","第二个":"dì èr gè","错":"cuò","我正在洗":"wǒ zhèngzài xǐ","比我大三岁":"bǐ wǒ dà sān suì","姓":"xìng","冷得多":"lěng de duō","你不是老师吗":"nǐ bú shì lǎoshī ma","看过三次":"kànguo sān cì","玩":"wán"};
-// pinyin achter elk Chinees stukje in de feedback
-const annot=t=>t.replace(/ \([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü ]+\)(?= =)/g,m=>/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(m)?'':m).replace(/[\u4e00-\u9fff]+/g,h=>PY[h]?`${h} [${PY[h]}]`:h);
-const D2=[[["好啊，我们去三天吧。","Hǎo a, wǒmen qù sān tiān ba.","Goed, laten we drie dagen gaan."],["太好了！我们九月见！","Tài hǎo le! Wǒmen jiǔ yuè jiàn!","Geweldig! Tot in september!"]],[["你每天运动吗？","Nǐ měi tiān yùndòng ma?","Sport je elke dag?"],["对，所以我很少生病。","Duì, suǒyǐ wǒ hěn shǎo shēngbìng.","Ja, daarom ben ik zelden ziek."]],[["你姐姐的杯子很漂亮。","Nǐ jiějie de bēizi hěn piàoliang.","De beker van je zus is mooi."],["是啊，是我送给她的。","Shì a, shì wǒ sòng gěi tā de.","Ja, die heb ik haar gegeven."]],[["现在你还工作吗？","Xiànzài nǐ hái gōngzuò ma?","Werk je nu nog?"],["对，是朋友帮我介绍的工作。","Duì, shì péngyou bāng wǒ jièshào de gōngzuò.","Ja, een vriend heeft me aan het werk geholpen."]],[["你喜欢什么颜色的？","Nǐ xǐhuan shénme yánsè de?","Welke kleur vind je mooi?"],["我喜欢红色的。","Wǒ xǐhuan hóngsè de.","Ik vind rood mooi."]],[["你喜欢吃什么水果？","Nǐ xǐhuan chī shénme shuǐguǒ?","Welk fruit eet je graag?"],["我最喜欢吃西瓜。","Wǒ zuì xǐhuan chī xīguā.","Ik eet het liefst watermeloen."]],[["你可以坐火车吗？","Nǐ kěyǐ zuò huǒchē ma?","Kun je met de trein?"],["不行，火车站离我家太远了。","Bùxíng, huǒchēzhàn lí wǒ jiā tài yuǎn le.","Nee, het station is te ver van mijn huis."]],[["找到了吗？","Zhǎodào le ma?","Heb je het gevonden?"],["找到了，我们走吧。","Zhǎodào le, wǒmen zǒu ba.","Gevonden, laten we gaan."]],[["没关系，下次你会做得更好。","Méi guānxi, xià cì nǐ huì zuò de gèng hǎo.","Geeft niet, volgende keer doe je het beter."],["谢谢，我希望是这样。","Xièxie, wǒ xīwàng shì zhèyàng.","Dank je, ik hoop het."]],[["西瓜很好吃，你买的吗？","Xīguā hěn hǎochī, nǐ mǎi de ma?","De watermeloen is lekker, heb jij die gekocht?"],["是我哥哥买的。","Shì wǒ gēge mǎi de.","Mijn oudere broer heeft die gekocht."]],[["他唱歌唱得怎么样？","Tā chàng gē chàng de zěnmeyàng?","Hoe zingt hij?"],["非常好，大家都喜欢听。","Fēicháng hǎo, dàjiā dōu xǐhuan tīng.","Heel goed, iedereen luistert graag."]],[["快进来吧，房间里很热。","Kuài jìnlai ba, fángjiān li hěn rè.","Kom snel binnen, het is warm in de kamer."],["好的，谢谢你。","Hǎo de, xièxie nǐ.","Goed, dank je."]],[["对，我去年在那儿住过。","Duì, wǒ qùnián zài nàr zhùguo.","Ja, ik heb er vorig jaar gelogeerd."],["太好了，我现在就去。","Tài hǎo le, wǒ xiànzài jiù qù.","Fijn, ik ga er nu heen."]],[["你买票了吗？","Nǐ mǎi piào le ma?","Heb je al een kaartje?"],["还没有，我们现在买吧。","Hái méiyǒu, wǒmen xiànzài mǎi ba.","Nog niet, laten we nu kopen."]],[["你什么时候回来？","Nǐ shénme shíhou huílai?","Wanneer kom je terug?"],["二月十日回来，到时候见！","Èr yuè shí rì huílai, dào shíhou jiàn!","10 februari, tot dan!"]]],DQ=[[["他们想什么时候去北京？","Tāmen xiǎng shénme shíhou qù Běijīng?","Wanneer willen zij naar Beijing?"],["九月","jiǔ yuè","september"],["一月","yī yuè","januari"],["六月","liù yuè","juni"]],[["第二个人几点起床？","Dì èr gè rén jǐ diǎn qǐchuáng?","Hoe laat staat de tweede persoon op?"],["六点","liù diǎn","zes uur"],["七点","qī diǎn","zeven uur"],["八点","bā diǎn","acht uur"]],[["那个漂亮的杯子是谁的？","Nàge piàoliang de bēizi shì shéi de?","Van wie is die mooie beker?"],["姐姐的","jiějie de","van de zus"],["妈妈的","māma de","van moeder"],["老师的","lǎoshī de","van de leraar"]],[["礼物是在哪儿买的？","Lǐwù shì zài nǎr mǎi de?","Waar is het cadeau gekocht?"],["网上","wǎngshàng","online"],["商店","shāngdiàn","in een winkel"],["北京","Běijīng","in Beijing"]],[["第一件衣服怎么样？","Dì yī jiàn yīfu zěnmeyàng?","Hoe is het eerste kledingstuk?"],["有点儿大","yǒudiǎnr dà","een beetje groot"],["有点儿小","yǒudiǎnr xiǎo","een beetje klein"],["太贵了","tài guì le","te duur"]],[["第二个人最后要吃什么？","Dì èr gè rén zuìhòu yào chī shénme?","Wat gaat de tweede persoon uiteindelijk eten?"],["水果","shuǐguǒ","fruit"],["米饭","mǐfàn","rijst"],["面条","miàntiáo","noedels"]],[["第二个人怎么去公司？","Dì èr gè rén zěnme qù gōngsī?","Hoe gaat de tweede persoon naar het bedrijf?"],["坐公共汽车","zuò gōnggòng qìchē","met de bus"],["坐火车","zuò huǒchē","met de trein"],["走路","zǒulù","lopend"]],[["第二个人在找什么？","Dì èr gè rén zài zhǎo shénme?","Wat zoekt de tweede persoon?"],["手表","shǒubiǎo","een horloge"],["手机","shǒujī","een mobiel"],["报纸","bàozhǐ","een krant"]],[["为什么没做完？","Wèishénme méi zuòwán?","Waarom is het niet afgemaakt?"],["题太多","tí tài duō","te veel opgaven"],["生病了","shēngbìng le","ziek geworden"],["来晚了","láiwǎn le","te laat gekomen"]],[["手机在哪儿？","Shǒujī zài nǎr?","Waar is de telefoon?"],["桌子上","zhuōzi shang","op tafel"],["椅子上","yǐzi shang","op de stoel"],["房间外","fángjiān wài","buiten de kamer"]],[["谁大三岁？","Shéi dà sān suì?","Wie is drie jaar ouder?"],["唱歌的男孩儿","chàng gē de nánháir","de zingende jongen"],["第二个人","dì èr gè rén","de tweede spreker"],["他妹妹","tā mèimei","zijn zusje"]],[["今天多少度？","Jīntiān duōshao dù?","Hoeveel graden is het vandaag?"],["零下五度","língxià wǔ dù","min vijf"],["五度","wǔ dù","plus vijf"],["零度","líng dù","nul graden"]],[["第一个人要去哪儿？","Dì yī gè rén yào qù nǎr?","Waar wil de eerste persoon heen?"],["宾馆","bīnguǎn","het hotel"],["机场","jīchǎng","de luchthaven"],["学校","xuéxiào","de school"]],[["第二个人看过几次？","Dì èr gè rén kànguo jǐ cì?","Hoe vaak zag de tweede persoon de film?"],["两次","liǎng cì","twee keer"],["一次","yí cì","één keer"],["三次","sān cì","drie keer"]],[["他们怎么回家？","Tāmen zěnme huí jiā?","Hoe gaan zij naar huis?"],["坐火车","zuò huǒchē","met de trein"],["坐飞机","zuò fēijī","met het vliegtuig"],["坐公共汽车","zuò gōnggòng qìchē","met de bus"]]];
-L.forEach((l,k)=>l.d.push(...D2[k]));
-const titles=L.map(x=>x.t);
-let i=0,P=false,N=false;
-const fmt=d=>d.toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'});
-$('plan').innerHTML=titles.map((t,k)=>`<li><span class="zh">${t}</span> – vanaf ${fmt(new Date(2027,0,4+14*k))}</li>`).join('');
-$('sel').innerHTML=L.map((l,k)=>`<option value="${k}">Les ${k+1}: ${l.t}</option>`).join('');
-$('days').textContent='nog '+Math.max(0,Math.ceil((new Date(2028,4,1)-new Date())/864e5))+' dagen tot 1 mei 2028';
-var T=false,dqSel=null;
-const box=(id,t)=>`<label class="btn flex items-center gap-1"><input type="checkbox" data-m="${id}" ${M[id]?'checked':''}>${t}</label>`;
-const checks=id=>`<div class="flex flex-wrap gap-2 mt-2"><button class="btn" data-say="${id}" aria-label="Spreek uit">🔊</button>${box(id+'p','zonder pinyin')}${box(id+'n','terugvertalen')}</div>`;
-// even spieken: pinyin of vertaling verdwijnt na 3 seconden
-const peek=(k,h)=>{const knop=(n,t,a)=>`<button class="rounded-full border border-stone-300 bg-white text-stone-500 text-xs px-2.5 py-1.5" style="font-family:Inter,sans-serif" data-peek="${n}" data-k="${k}" aria-label="${a}">${t}</button>`;return `<div data-line><div class="zh text-xl leading-relaxed">${h} <span class="inline-flex gap-1 align-middle whitespace-nowrap">${knop(1,'pīn','Toon 3 seconden de pinyin')}${knop(2,'NL','Toon 3 seconden de vertaling')}</span></div><p class="text-sm text-teal-700" data-out="1" aria-live="polite"></p><p class="text-sm italic" data-out="2" aria-live="polite"></p></div>`};
-function wire(root,texts){root.querySelectorAll('[data-peek]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,n=+b.dataset.peek;const out=b.closest('[data-line]').querySelector(`[data-out="${n}"]`);clearTimeout(out.timer);out.textContent=(k<0?DQ[i][0]:L[i].d[k])[n];out.timer=setTimeout(()=>out.textContent='',3000)});root.querySelectorAll('[data-m]').forEach(c=>c.onchange=()=>{c.checked?M[c.dataset.m]=1:delete M[c.dataset.m];store();paint()});root.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(texts[b.dataset.say]))}
-function dialog(){const texts={};$('dialog').innerHTML=L[i].d.map((l,k)=>{const id=`d${i}_${k}`;texts[id]=l[0];return `<div class="rounded-xl border p-3 ${k%2?'bg-teal-50 ml-4':'bg-stone-50 mr-4'}">${T?`<div>${l[2]}</div><details><summary class="text-sm text-teal-700">Toon Chinees</summary><div class="zh text-xl">${l[0]}</div><div class="text-sm">${l[1]}</div></details>`:`${peek(k,l[0])}${P?`<div class="text-sm text-teal-700">${l[1]}</div>`:''}${N?`<div class="text-sm italic">${l[2]}</div>`:''}`}${checks(id)}</div>`}).join('');wire($('dialog'),texts);
-const q=DQ[i],id='q'+i,opts=ord('d'+i,3).map(n=>n+1);
-const txt=x=>`<span class="zh">${x[0]}</span>${P?`<span class="block text-teal-700">${x[1]}</span>`:''}${N?`<span class="block italic">${x[2]}</span>`:''}`;
-$('dq').innerHTML=`<p class="font-semibold">问题 (vraag over de dialoog, 1 punt)</p><div class="text-lg">${peek(-1,q[0][0])}${P?`<span class="block text-teal-700">${q[0][1]}</span>`:''}${N?`<span class="block italic">${q[0][2]}</span>`:''}</div>${checks(id)}<div class="grid sm:grid-cols-3 gap-2 mt-2">${opts.map(o=>`<button class="btn text-left" data-o="${o}">${txt(q[o])}</button>`).join('')}</div><p class="text-sm mt-1" id="dqf"></p>`;
-wire($('dq'),{[id]:q[0][0]});
-const mark=()=>{if(dqSel===null)return;$('dq').querySelectorAll('[data-o]').forEach(b=>{b.disabled=true;const o=+b.dataset.o;if(o===1)b.style.background='#d1fae5';else if(o===dqSel)b.style.background='#ffe4e6'});$('dqf').textContent=dqSel===1?`✅ Goed! ${q[1][0]} [${q[1][1]}] = ${q[1][2]}.`:`❌ Niet juist. ${q[dqSel][0]} [${q[dqSel][1]}] betekent “${q[dqSel][2]}”. Goed is ${q[1][0]} [${q[1][1]}]: lees de dialoog nog eens.`};
-$('dq').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{dqSel=+b.dataset.o;if(dqSel===1){M['c'+i]=1;store();paint()}mark()});mark()}
-// antwoordvolgorde: willekeurig, opnieuw bij elke start van de app
-const ORD={},ord=(id,n)=>ORD[id]??=shuffle([...Array(n).keys()]);
-function quiz(){const k0=i,qs=L[k0].q,t=qs.length;let n=0,score=0;$('score').textContent=`0 van ${t} beantwoord`;
-$('quiz').innerHTML=qs.map((q,k)=>`<div id="qq${k}"><p class="font-semibold mb-2">${k+1}. ${q[0]}</p><div class="grid sm:grid-cols-2 gap-2">${ord(k0+'_'+k,q[1].length).map(j=>`<label class="btn flex gap-2"><input type="radio" name="q${k}" value="${j}">${q[1][j]}</label>`).join('')}</div><p class="text-sm mt-2 rounded-lg" role="status"></p></div>`).join('');
-qs.forEach((q,k)=>{const box=$('qq'+k),radios=[...box.querySelectorAll('input')];radios.forEach(r=>r.onchange=()=>{const j=+r.value;radios.forEach(x=>x.disabled=true);const ok=j===q[2],f=FB[k0*8+k],tip=ok?'':f[1+j-(j>q[2]?1:0)];
-radios.find(x=>+x.value===q[2]).parentElement.style.background='#d1fae5';if(!ok)r.parentElement.style.background='#ffe4e6';
-const p=box.querySelector('p[role=status]');p.style.cssText=`padding:.6rem .8rem;color:#1e293b;background:${ok?'#d1fae5':'#ffe4e6'}`;
-p.textContent=annot(ok?`✅ Goed! “${q[1][q[2]]}”: ${f[0]}`:`❌ Niet juist. ${tip} Het goede antwoord is “${q[1][q[2]]}”: ${f[0]}`);
-n++;if(ok)score++;if(n<t)$('score').textContent=`${n} van ${t} beantwoord · ${score} goed`;else{$('score').textContent=`Score: ${score}/${t}`;done();keep(score)}})})}
-function render(){dqSel=null;window.speechSynthesis?.cancel();const l=L[i];$('tl').value=i+1;paint();$('title').textContent=`Les ${i+1}: ${l.t}`;$('qtitle').textContent=`Oefeningen bij HSK 2, les ${i+1}`;$('gram').textContent=l.g;dialog();quiz();
-$('vocab').innerHTML='';const texts={};W.filter(w=>w[3]===i+1&&!w[4]).forEach(([z,p,m])=>{const id='w'+z+p;texts[id]=z;const c=document.createElement('div');c.className='rounded-xl border p-2';c.innerHTML=`<button class="text-left w-full"><span class="zh text-2xl">${z}</span><span class="hidden text-sm text-teal-700 block">${p}<br>${m}</span></button>${checks(id)}`;const b=c.querySelector('button');b.onclick=()=>b.lastChild.classList.toggle('hidden');$('vocab').appendChild(c)});wire($('vocab'),texts)}
-// reeks op lokale datum; een overgeslagen dag zet hem terug
-const day=o=>{const d=new Date();d.setDate(d.getDate()-o);return d.toLocaleDateString('sv-SE')};
-const get=()=>{try{return JSON.parse(localStorage.getItem('zh_streak'))||{}}catch(e){return{}}};
-const show=()=>{const s=get();$('streak').textContent=s.last===day(0)||s.last===day(1)?s.n:0};
-function done(){const s=get();if(s.last!==day(0)){try{localStorage.setItem('zh_streak',JSON.stringify({n:s.last===day(1)?s.n+1:1,last:day(0)}))}catch(e){}}show()}
+  <div class="top-stripe">
+    <div class="s-red"></div><div class="s-blue"></div><div class="s-yellow"></div><div class="s-black"></div>
+  </div>
+  <header>
+    <div class="brand">
+      <div class="logo-grid" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+      <div>
+        <h1>HSK 2 Oefenmodule</h1>
+        <p>Bauhaus Edition v1.3 · Minimaal 4 vragen/opdrachten per onderdeel</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnData" class="btn-yellow">Voortgang &amp; Data</button>
+      <button id="btnHome" class="btn-black hidden">← Hoofdstukken</button>
+    </div>
+  </header>
+  <main>
+    <section id="viewHome">
+      <div class="progress-panel">
+        <div class="progress-header">
+          <span>Totale Voortgang HSK 2</span>
+          <span id="overallStats">0 / 15 hoofdstukken gehaald (drempel: 80%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="overallBar" style="width: 0%; background: var(--blue);"></div>
+        </div>
+      </div>
+      <div id="chapterGrid" class="chapter-grid"></div>
+    </section>
+    <section id="viewChapter" class="hidden">
+      <div class="progress-panel">
+        <div class="progress-header">
+          <span id="chHeaderTitle">Hoofdstuk 1</span>
+          <span id="chScoreText">0 / 0 punten (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="segVocab" class="p-seg-vocab" style="width:0%"></div>
+          <div id="segReading" class="p-seg-reading" style="width:0%"></div>
+          <div id="segWriting" class="p-seg-writing" style="width:0%"></div>
+          <div id="segGrammar" class="p-seg-grammar" style="width:0%"></div>
+          <div class="threshold-line" title="80% drempel"></div>
+        </div>
+      </div>
+      <div class="phase-tabs">
+        <button class="phase-tab active" data-phase="vocab">1. Woordenschat</button>
+        <button class="phase-tab" data-phase="reading">2. Hanzi lezen</button>
+        <button class="phase-tab" data-phase="writing">3. Zinnen maken</button>
+        <button class="phase-tab" data-phase="grammar">4. Grammatica</button>
+      </div>
+      <div id="exercisePanel" class="panel"></div>
+    </section>
+  </main>
+  <div id="dataModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Voortgang &amp; Hoofdstukdata (JSON)</h3>
+      <p>Sla je eigen voortgang op als JSON, of importeer een extra hoofdstukbestand (minimaal 4 items per onderdeel aanbevolen).</p>
+      <div class="modal-actions">
+        <button id="btnExportProgress" class="btn-blue">Exporteer voortgang</button>
+        <button id="btnDownloadTemplate" class="btn-yellow">Voorbeeldschema (.json)</button>
+        <label class="btn btn-black" for="fileImport">Importeer JSON</label>
+        <input id="fileImport" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+      <div class="modal-actions" style="margin-top:1.25rem; justify-content:space-between;">
+        <button id="btnResetProgress" class="btn-red">Reset voortgang</button>
+        <button id="btnCloseModal">Sluiten</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const STORAGE_KEY_PROGRESS = "hsk2_bauhaus_progress_v1";
+    const STORAGE_KEY_CUSTOM_CH = "hsk2_bauhaus_custom_chapters_v1";
+    const PASS_THRESHOLD = 0.8;
 
-// voortgang: beste quizscore per les, alleen op dit apparaat
-var prog={};try{prog=JSON.parse(localStorage.getItem('zh_progress'))||{}}catch(e){}
-var M={};try{M=JSON.parse(localStorage.getItem('zh_master'))||{}}catch(e){}
-function store(){try{localStorage.setItem('zh_master',JSON.stringify(M))}catch(e){}}
-// punten: quiz 1 per vraag, dialoogvraag 1, elk vinkje 0,5
-function score(k){const ids=L[k].d.map((l,n)=>`d${k}_${n}`).concat('q'+k,W.filter(w=>w[3]===k+1&&!w[4]).map(w=>'w'+w[0]+w[1]));
-const vink=ids.reduce((t,id)=>t+(M[id+'p']?.5:0)+(M[id+'n']?.5:0),0),quizP=M['z'+k]??Math.round((prog[k]||0)*8/100),dv=M['c'+k]?1:0;
-const got=vink+quizP+dv,max=ids.length+L[k].q.length+1;return{vink,quizP,dv,got,max,vmax:ids.length,pct:Math.floor(got/max*100)}}
-function paint(){$('grid').innerHTML='';L.forEach((l,k)=>{const p=score(k).pct,b=document.createElement('button');b.className='btn';b.textContent=(k+1)+(p===100?' ✓':'');
-if(p>=10){b.style.background=p===100?'#15803d':p>=60?'#fde047':p>=40?'#bae6fd':'#d6d3d1';b.style.color=p===100?'#fff':'#1e293b'}
-if(k===i)b.style.outline='3px solid #0d9488';b.title=`Les ${k+1}: ${p}%`;b.setAttribute('aria-label',b.title);b.onclick=()=>{i=k;render()};$('grid').appendChild(b)});$('sel').value=i;
-const x=score(i),n=x.pct===100?'🏆 Meester':x.pct>=60?'💪 Gevorderd':x.pct>=40?'🚶 Op weg':'🌱 Starter';
-$('meter').innerHTML=`<b>Les ${i+1}: ${n} · ${x.pct}%</b> (${x.got} van ${x.max} punten)<progress class="w-full" max="${x.max}" value="${x.got}"></progress><div class="text-xs">Afgevinkt ${x.vink}/${x.vmax} · Quiz ${x.quizP}/${L[i].q.length} · Dialoogvraag ${x.dv}/1</div>`}
-function keep(n){M['z'+i]=Math.max(score(i).quizP,n);store();paint()}
-$('reset').onclick=quiz;
-$('sel').onchange=e=>{i=+e.target.value;render()};
-$('tv').onclick=()=>{T=!T;$('tv').textContent=T?'↩ Gewone weergave':'🔁 Terugvertalen';dialog()};
-$('py').onclick=()=>{P=!P;dialog()};$('nl').onclick=()=>{N=!N;dialog()};
-// Mandarijnstemmen van dit apparaat (Kantonees overgeslagen)
-const zhVoices=()=>(window.speechSynthesis?.getVoices()||[]).filter(v=>/^(zh|cmn)/i.test(v.lang)&&!/HK|MO|yue/i.test(v.lang));
-function voices(){const list=zhVoices();let saved='';try{saved=localStorage.getItem('zh_voice')||''}catch(e){}
-$('voice').innerHTML='';$('voice').add(new Option('Standaardstem',''));list.forEach(v=>$('voice').add(new Option(`${v.name} (${v.lang})`,v.voiceURI)));
-// standaard: de Google-stem van het vasteland (zh-CN), tenzij je zelf iets anders koos
-const google=list.find(v=>/google/i.test(v.name)&&/^(zh|cmn)[-_](Hans[-_])?CN/i.test(v.lang));
-if(list.some(v=>v.voiceURI===saved))$('voice').value=saved;else if(google)$('voice').value=google.voiceURI;
-$('voicemsg').textContent=list.length?'':'Geen Chinese stem gevonden. Installeer er een via de spraakinstellingen van je apparaat en herlaad de pagina.'}
-function speak(){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(L[i].d.map(l=>l[0]).join(' '));const v=zhVoices().find(x=>x.voiceURI===$('voice').value);u.lang=v?v.lang.replace('_','-'):'zh-CN';if(v)u.voice=v;u.rate=+$('rate').value||.85;speechSynthesis.speak(u)}
-voices();try{const r=localStorage.getItem('zh_rate');if(r)$('rate').value=r}catch(e){}
-$('rate').onchange=()=>{try{localStorage.setItem('zh_rate',$('rate').value)}catch(e){}};window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
-$('voice').onchange=()=>{try{localStorage.setItem('zh_voice',$('voice').value)}catch(e){}speak()};
-$('tts').onclick=speak;
-// Woordenlijst HSK 2 (blz. 121-128): hanzi,pinyin,betekenis
-const main=[
-"觉得,juéde,vinden/denken;旅游,lǚyóu,reizen;它,tā,het (dier of ding);踢足球,tī zúqiú,voetballen;为什么,wèi shénme,waarom;新,xīn,nieuw;眼睛,yǎnjing,oog;要,yào,willen;也,yě,ook;一起,yìqǐ,samen;运动,yùndòng,sport/sporten;最,zuì,het meest",
-"出,chū,naar buiten gaan of komen;高,gāo,lang/hoog;忙,máng,druk bezet;每,měi,elk;跑步,pǎo bù,hardlopen;起床,qǐ chuáng,opstaan;身体,shēntǐ,lichaam;生病,shēng bìng,ziek worden;时间,shíjiān,tijd;休息,xiūxi,uitrusten;药,yào,medicijn;早上,zǎoshang,ochtend;知道,zhīdào,weten",
-"报纸,bàozhǐ,krant;房间,fángjiān,kamer;红,hóng,rood;牛奶,niúnǎi,melk;旁边,pángbiān,naast;千,qiān,duizend;手表,shǒubiǎo,horloge;送,sòng,brengen/geven;颜色,yánsè,kleur;一下,yíxià,even (na werkwoord);丈夫,zhàngfu,echtgenoot;真,zhēn,echt;左边,zuǒbian,linkerkant",
-"长,cháng,lang (lengte);非常,fēicháng,heel erg;给,gěi,aan/voor;介绍,jièshào,voorstellen/aanbevelen;开始,kāishǐ,beginnen;快乐,kuàilè,blij;两,liǎng,twee;生日,shēngrì,verjaardag;晚上,wǎnshang,avond;问,wèn,vragen;已经,yǐjīng,al",
-"吧,ba,partikel voor voorstel;对,duì,tegenover/voor;还,hái,redelijk;件,jiàn,maatwoord voor kleding;就,jiù,dan (conclusie);咖啡,kāfēi,koffie;考试,kǎoshì,examen;可以,kěyǐ,niet slecht;意思,yìsi,betekenis;鱼,yú,vis;准备,zhǔnbèi,van plan zijn",
-"打篮球,dǎ lánqiú,basketballen;好吃,hǎochī,lekker;姐姐,jiějie,oudere zus;门,mén,deur;面条,miàntiáo,noedels;所以,suǒyǐ,dus;外,wài,buiten;羊肉,yángròu,schapenvlees;因为,yīnwèi,omdat;游泳,yóu yǒng,zwemmen",
-"到,dào,aankomen;公共汽车,gōnggòng qìchē,bus;公司,gōngsī,bedrijf;机场,jīchǎng,luchthaven;教室,jiàoshì,klaslokaal;快,kuài,snel;离,lí,verwijderd van;路,lù,weg;慢,màn,langzaam;小时,xiǎoshí,uur;远,yuǎn,ver;走,zǒu,lopen",
-"白,bái,wit;等,děng,wachten;服务员,fúwùyuán,ober/bediende;告诉,gàosu,vertellen;贵,guì,duur;黑,hēi,zwart;让,ràng,laten;事情,shìqing,zaak/kwestie;再,zài,opnieuw;找,zhǎo,zoeken",
-"从,cóng,vanaf;错,cuò,fout;第一,dì yī,eerste;懂,dǒng,begrijpen;上班,shàng bān,werken/naar het werk gaan;题,tí,opgave;跳舞,tiào wǔ,dansen;完,wán,af/klaar;问题,wèntí,vraag/probleem;希望,xīwàng,hopen",
-"帮助,bāngzhù,helpen;别,bié,niet doen!;哥哥,gēge,oudere broer;鸡蛋,jīdàn,ei;课,kè,les;手机,shǒujī,mobiele telefoon;西瓜,xīguā,watermeloen;洗,xǐ,wassen;正在,zhèngzài,bezig met",
-"比,bǐ,dan (vergelijking);唱歌,chàng gē,zingen;孩子,háizi,kind;可能,kěnéng,misschien;男,nán,mannelijk;女,nǚ,vrouwelijk;便宜,piányi,goedkoop;去年,qùnián,vorig jaar;说话,shuō huà,praten;姓,xìng,achternaam (heten);右边,yòubian,rechterkant",
-"穿,chuān,dragen/aantrekken;得,de,partikel voor graad;弟弟,dìdi,jongere broer;进,jìn,binnengaan;近,jìn,dichtbij;零,líng,nul;妻子,qīzi,echtgenote;雪,xuě,sneeuw",
-"宾馆,bīnguǎn,hotel;铅笔,qiānbǐ,potlood;笑,xiào,lachen;往,wǎng,richting;着,zhe,partikel voor toestand",
-"百,bǎi,honderd;次,cì,keer;但是,dànshì,maar;晴,qíng,zonnig;虽然,suīrán,hoewel;玩儿,wánr,spelen/plezier maken",
-"大家,dàjiā,iedereen;火车站,huǒchēzhàn,treinstation;妹妹,mèimei,jongere zus;票,piào,kaartje;日,rì,dag/datum;阴,yīn,bewolkt"];
-const extra={2:"米,mǐ,meter;出院,chū yuàn,uit het ziekenhuis ontslagen worden",3:"粉色,fěnsè,roze (kleur);粉,fěn,roze;红色,hóngsè,rode kleur",4:"接,jiē,ontvangen/ophalen;帮,bāng,helpen",5:"不错,búcuò,best goed;外面,wàimian,buiten(kant);以后,yǐhòu,later/na",6:"公斤,gōngjīn,kilogram;经常,jīngcháng,vaak;自行车,zìxíngchē,fiets",7:"过,guò,doorbrengen (tijd)",9:"欢迎,huānyíng,welkom heten",12:"度,dù,graad",13:"班,bān,klas/team;拿,ná,pakken/dragen;一直,yìzhí,rechtdoor/steeds;长,zhǎng,groeien;路口,lùkǒu,kruispunt;手,shǒu,hand",14:"有意思,yǒu yìsi,leuk/interessant",15:"更,gèng,nog meer;新年,xīnnián,nieuwjaar",0:"白色,báisè,witte kleur;茶馆儿,cháguǎnr,theehuis;电视机,diànshìjī,televisietoestel;房子,fángzi,huis;黑色,hēisè,zwarte kleur;鸡蛋面,jīdànmiàn,eiernoedels;鸡肉,jīròu,kippenvlees;进站,jìn zhàn,het station binnengaan;咖啡馆儿,kāfēiguǎnr,koffiehuis;旅馆,lǚguǎn,herberg;面馆儿,miànguǎnr,noedelrestaurant;哪边,nǎbian,welke kant;那边,nàbian,die kant;奶茶,nǎichá,melkthee;女孩儿,nǚháir,meisje;听歌,tīng gē,liedjes luisteren;洗手,xǐ shǒu,handen wassen;下班,xià bān,klaar zijn met werk;游泳馆,yóuyǒngguǎn,zwembad;早饭,zǎofàn,ontbijt;这边,zhèbian,deze kant"};
-const parse=(t,l,x)=>t.split(';').map(r=>[...r.split(','),l,x]);
-const W=main.flatMap((t,k)=>parse(t,k+1,0)).concat(Object.entries(extra).flatMap(([l,t])=>parse(t,+l,1)));
-// herhaling in vakjes: hoger vakje = langer wachten
-const GAP=[0,1,3,7,14,30],key=w=>w[0]+w[1];
-let S={};try{S=JSON.parse(localStorage.getItem('zh_srs'))||{}}catch(e){}
-let Q=[],good=0,total=0;
-for(let l=1;l<=15;l++)$('tl').add(new Option('Les '+l,l));$('tl').add(new Option('Aanvullende woorden',0));
-const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-const plain=t=>t.toLowerCase().replace(/ü/g,'v').normalize('NFD').replace(/[\u0300-\u036f\s']/g,'');
-function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=zhVoices().find(x=>x.voiceURI===$('voice').value);u.lang=v?v.lang.replace('_','-'):'zh-CN';if(v)u.voice=v;u.rate=+$('rate').value||.85;speechSynthesis.speak(u)}
-$('tstart').onclick=()=>{const l=+$('tl').value,now=Date.now();const own=W.filter(w=>w[3]===l&&(l===0||!w[4]||$('tx').checked));const due=W.filter(w=>w[3]!==l&&S[key(w)]&&S[key(w)].due<=now);Q=shuffle(own.concat(shuffle(due).slice(0,10)));total=Q.length;good=0;next()};
-function next(){const box=$('tq');if(!Q.length){box.textContent=`Klaar! ${good} van ${total} woorden in één keer goed.`;done();return}
-const w=Q[0],m=+$('tm').value;box.innerHTML=`<p class="text-sm">Nog ${Q.length}</p><p class="zh text-3xl my-2">${m===1?w[2]:m===2?'🔊':w[0]}</p><div id="ta" class="grid grid-cols-2 gap-2"></div><p id="tf" class="mt-2 font-semibold"></p>`;
-if(m===2){const b=document.createElement('button');b.className='btn col-span-2';b.textContent='Nog eens luisteren';b.onclick=()=>say(w[0]);$('ta').appendChild(b);say(w[0])}
-let answered=false;
-const answer=ok=>{if(answered)return;answered=true;const k=key(w),first=!w.missed;const b=ok&&first?Math.min(5,(S[k]?.b||0)+1):0;if(ok&&first)good++;S[k]={b,due:Date.now()+GAP[b]*864e5-36e5*4};try{localStorage.setItem('zh_srs',JSON.stringify(S))}catch(e){}
-Q.shift();if(ok)delete w.missed;else{w.missed=1;Q.splice(Math.min(3,Q.length),0,w)}
-$('tf').textContent=`${ok?'✅':'❌'} ${w[0]} · ${w[1]} · ${w[2]}`;const n=document.createElement('button');n.className='btn mt-2';n.textContent='Volgende';n.onclick=next;box.appendChild(n)};
-if(m===3){$('ta').innerHTML='<input id="ti" class="btn" placeholder="pinyin (tonen niet nodig)" autocapitalize="off" autocomplete="off"><button class="btn" id="tok">Controleer</button>';const go=()=>answer(plain($('ti').value)===plain(w[1]));$('tok').onclick=go;$('ti').onkeydown=e=>{if(e.key==='Enter')go()}}
-else{const f=m===0?2:0;const others=shuffle(W.filter(x=>x[f]!==w[f]&&x[1]!==w[1]&&x[2]!==w[2])).slice(0,3);shuffle([w,...others]).forEach(o=>{const b=document.createElement('button');b.className='btn zh';b.textContent=o[f];b.onclick=()=>answer(o===w);$('ta').appendChild(b)})}}
-render();show();
-</script>
+    const DEFAULT_CHAPTERS = [
+  {
+    "chapter": 1,
+    "title": "九月去北京旅游最好",
+    "subtitle": "Les 1 - Reizen en het beste seizoen",
+    "vocab": [
+      {
+        "hanzi": "旅游",
+        "pinyin": "lǚyóu",
+        "meaning": "reizen / op reis gaan",
+        "distractors": [
+          "工作",
+          "睡觉",
+          "运动"
+        ]
+      },
+      {
+        "hanzi": "觉得",
+        "pinyin": "juéde",
+        "meaning": "vinden / denken dat",
+        "distractors": [
+          "希望",
+          "准备",
+          "知道"
+        ]
+      },
+      {
+        "hanzi": "最",
+        "pinyin": "zuì",
+        "meaning": "het meest",
+        "distractors": [
+          "非常",
+          "很",
+          "也"
+        ]
+      },
+      {
+        "hanzi": "为什么",
+        "pinyin": "wèishénme",
+        "meaning": "waarom",
+        "distractors": [
+          "怎么",
+          "什么",
+          "谁"
+        ]
+      }
+    ],
+    "reading": [
+      {
+        "hanzi": "九月去北京旅游最好。",
+        "pinyin": "Jiǔyuè qù Běijīng lǚyóu zuì hǎo.",
+        "translation": "In september naar Beijing reizen is het beste."
+      },
+      {
+        "hanzi": "我觉得这个时候不冷也不热。",
+        "pinyin": "Wǒ juéde zhège shíhou bù lěng yě bù rè.",
+        "translation": "Ik vind dat het in deze tijd niet koud en ook niet heet is."
+      },
+      {
+        "hanzi": "你为什么喜欢去北京？",
+        "pinyin": "Nǐ wèishénme xǐhuan qù Běijīng?",
+        "translation": "Waarom ga je graag naar Beijing?"
+      },
+      {
+        "hanzi": "我最喜欢和朋友一起去运动。",
+        "pinyin": "Wǒ zuì xǐhuan hé péngyou yìqǐ qù yùndòng.",
+        "translation": "Ik ga het liefst samen met vrienden sporten."
+      }
+    ],
+    "writing": [
+      {
+        "prompt": "Schrijf in het Chinees: Ik vind dat het weer vandaag erg goed is.",
+        "hint": "Gebruik 我觉得, 今天, 天气, 很好.",
+        "modelAnswer": "我觉得今天天气很好。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Wanneer ga jij op reis naar Beijing?",
+        "hint": "Gebruik 你, 什么时候, 去, 北京, 旅游.",
+        "modelAnswer": "你什么时候去北京旅游？"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Ik vind het niet koud en ook niet heet.",
+        "hint": "Gebruik 我觉得, 不冷, 也不热.",
+        "modelAnswer": "我觉得不冷也不热。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Wij gaan bijna naar school / les.",
+        "hint": "Gebruik 我们, 要, 上课, 了.",
+        "modelAnswer": "我们要上课了。"
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "要……了 (staat op het punt te)",
+        "explanation": "Geeft aan dat iets bijna gaat gebeuren.",
+        "question": "Vul in: 我们____去北京旅游了。",
+        "options": [
+          "要",
+          "最",
+          "在"
+        ],
+        "answer": "要"
+      },
+      {
+        "pattern": "最 (het meest / overtreffende trap)",
+        "explanation": "Zet 最 voor een bijvoeglijk naamwoord of werkwoord van gevoel (zoals 喜欢).",
+        "question": "Vul in: 九月的天气____好。",
+        "options": [
+          "最",
+          "也",
+          "不"
+        ],
+        "answer": "最"
+      },
+      {
+        "pattern": "几 / 多 (aantallen en vragen)",
+        "explanation": "Gebruik 几 voor kleine aantallen (<10) of om te vragen naar de dag/maand.",
+        "question": "Vul in: 你____月去中国？",
+        "options": [
+          "几",
+          "最",
+          "很"
+        ],
+        "answer": "几"
+      },
+      {
+        "pattern": "不……也不…… (noch... noch...)",
+        "explanation": "Verbindt twee ontkenningen om evenwicht uit te drukken.",
+        "question": "Vul in: 今天不冷____不热。",
+        "options": [
+          "也",
+          "最",
+          "要"
+        ],
+        "answer": "也"
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "title": "我每天六点起床",
+    "subtitle": "Les 2 - Dagelijkse routine en gezondheid",
+    "vocab": [
+      {
+        "hanzi": "生病",
+        "pinyin": "shēngbìng",
+        "meaning": "ziek worden / ziek zijn",
+        "distractors": [
+          "起床",
+          "休息",
+          "出院"
+        ]
+      },
+      {
+        "hanzi": "每",
+        "pinyin": "měi",
+        "meaning": "elk / ieder",
+        "distractors": [
+          "最",
+          "再",
+          "多"
+        ]
+      },
+      {
+        "hanzi": "起床",
+        "pinyin": "qǐchuáng",
+        "meaning": "opstaan (uit bed)",
+        "distractors": [
+          "睡觉",
+          "跑步",
+          "上班"
+        ]
+      },
+      {
+        "hanzi": "身体",
+        "pinyin": "shēntǐ",
+        "meaning": "lichaam / gezondheid",
+        "distractors": [
+          "眼睛",
+          "时间",
+          "医院"
+        ]
+      }
+    ],
+    "reading": [
+      {
+        "hanzi": "我每天六点起床去跑步。",
+        "pinyin": "Wǒ měitiān liù diǎn qǐchuáng qù pǎobù.",
+        "translation": "Ik sta elke dag om zes uur op om te gaan hardlopen."
+      },
+      {
+        "hanzi": "他生病了，今天要休息。",
+        "pinyin": "Tā shēngbìng le, jīntiān yào xiūxi.",
+        "translation": "Hij is ziek en moet vandaag rusten."
+      },
+      {
+        "hanzi": "你每天晚上几点睡觉？",
+        "pinyin": "Nǐ měitiān wǎnshang jǐ diǎn shuìjiào?",
+        "translation": "Hoe laat ga jij elke avond slapen?"
+      },
+      {
+        "hanzi": "王医生说他星期二能出院。",
+        "pinyin": "Wáng yīshēng shuō tā xīngqī'èr néng chūyuàn.",
+        "translation": "Dokter Wang zegt dat hij dinsdag uit het ziekenhuis mag."
+      }
+    ],
+    "writing": [
+      {
+        "prompt": "Schrijf in het Chinees: Ik sta elke dag om zeven uur op.",
+        "hint": "Gebruik 我, 每天, 七点, 起床.",
+        "modelAnswer": "我每天七点起床。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Hij is ziek en kan niet naar school gaan.",
+        "hint": "Gebruik 他, 生病了, 不能, 去学校.",
+        "modelAnswer": "他生病了，不能去学校。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Hoe gaat het met jouw gezondheid?",
+        "hint": "Gebruik 你的, 身体, 怎么样.",
+        "modelAnswer": "你的身体怎么样？"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Ga jij elke dag hardlopen?",
+        "hint": "Gebruik 你, 是不是, 每天, 都, 跑步.",
+        "modelAnswer": "你是不是每天都跑步？"
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "是不是 (bevestigende vraag)",
+        "explanation": "Wordt gebruikt om een aanname te controleren ('is het niet zo dat...?').",
+        "question": "Vul in: 你____每天都跑步？",
+        "options": [
+          "是不是",
+          "怎么",
+          "哪儿"
+        ],
+        "answer": "是不是"
+      },
+      {
+        "pattern": "每 + maatwoord + 都",
+        "explanation": "Na 每 (elk/ieder) volgt meestal 都 (allemaal/altijd).",
+        "question": "Vul in: 我每天____去学校。",
+        "options": [
+          "都",
+          "也",
+          "要"
+        ],
+        "answer": "都"
+      },
+      {
+        "pattern": "多 (vragen naar hoogte/leeftijd/tijd)",
+        "explanation": "Zet 多 voor een bijvoeglijk naamwoord om een mate te vragen (bijv. 多高, 多大).",
+        "question": "Vul in: 你今年____大？",
+        "options": [
+          "多",
+          "几",
+          "很"
+        ],
+        "answer": "多"
+      },
+      {
+        "pattern": "能 (kunnen / mogelijk zijn)",
+        "explanation": "Geeft een mogelijkheid of toestemming aan.",
+        "question": "Vul in: 他生病了，今天不____上班。",
+        "options": [
+          "能",
+          "最",
+          "要"
+        ],
+        "answer": "能"
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "title": "我左边那个是我的",
+    "subtitle": "Les 3 - Plaats, richting en bezit",
+    "vocab": [
+      {
+        "hanzi": "左边",
+        "pinyin": "zuǒbian",
+        "meaning": "linkerkant",
+        "distractors": [
+          "右边",
+          "前边",
+          "后边"
+        ]
+      },
+      {
+        "hanzi": "旁边",
+        "pinyin": "pángbiān",
+        "meaning": "naast / ernaast",
+        "distractors": [
+          "里边",
+          "外边",
+          "上边"
+        ]
+      },
+      {
+        "hanzi": "手表",
+        "pinyin": "shǒubiǎo",
+        "meaning": "polshorloge",
+        "distractors": [
+          "手机",
+          "报纸",
+          "椅子"
+        ]
+      },
+      {
+        "hanzi": "送",
+        "pinyin": "sòng",
+        "meaning": "cadeau geven / brengen",
+        "distractors": [
+          "买",
+          "卖",
+          "找"
+        ]
+      }
+    ],
+    "reading": [
+      {
+        "hanzi": "桌子上那个手表是我的。",
+        "pinyin": "Zhuōzi shang nàge shǒubiǎo shì wǒ de.",
+        "translation": "Dat horloge op de tafel is van mij."
+      },
+      {
+        "hanzi": "她就坐在我的旁边。",
+        "pinyin": "Tā jiù zuò zài wǒ de pángbiān.",
+        "translation": "Zij zit precies naast mij."
+      },
+      {
+        "hanzi": "这个红衣服是妈妈送给我的。",
+        "pinyin": "Zhège hóng yīfu shì māma sòng gěi wǒ de.",
+        "translation": "Deze rode kleding heeft mama mij cadeau gegeven."
+      },
+      {
+        "hanzi": "我左边那个杯子是他的。",
+        "pinyin": "Wǒ zuǒbian nàge bēizi shì tā de.",
+        "translation": "Die beker links van mij is van hem."
+      }
+    ],
+    "writing": [
+      {
+        "prompt": "Schrijf in het Chinees: Die naast mij is mijn vriend.",
+        "hint": "Gebruik 我旁边, 那个, 是, 我的朋友.",
+        "modelAnswer": "我旁边那个是我的朋友。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Dat horloge op tafel is niet van mij.",
+        "hint": "Gebruik 桌子上, 那个手表, 不是, 我的.",
+        "modelAnswer": "桌子上那个手表不是我的。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Mijn vader heeft mij dit boek gegeven.",
+        "hint": "Gebruik 这本书, 是, 我爸爸, 送给我的.",
+        "modelAnswer": "这本书是我爸爸送给我的。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: De kat zit links van de stoel.",
+        "hint": "Gebruik 猫, 在, 椅子, 左边.",
+        "modelAnswer": "猫在椅子左边。"
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "的-constructie (weglaten van het naamwoord)",
+        "explanation": "Als het duidelijk is waar het over gaat, kun je na 的 het naamwoord weglaten: 我的 = die van mij.",
+        "question": "Vul in: 这本书不是我的，是____。",
+        "options": [
+          "他的",
+          "他",
+          "的"
+        ],
+        "answer": "他的"
+      },
+      {
+        "pattern": "一下 (even / kort)",
+        "explanation": "Na een werkwoord verzacht 一下 de handeling ('even iets doen').",
+        "question": "Vul in: 你帮我看____。",
+        "options": [
+          "一下",
+          "一点",
+          "一次"
+        ],
+        "answer": "一下"
+      },
+      {
+        "pattern": "真 (echt / werkelijk)",
+        "explanation": "Gebruik 真 voor een bijvoeglijk naamwoord om enthousiasme uit te drukken.",
+        "question": "Vul in: 这件衣服____好看！",
+        "options": [
+          "真",
+          "也",
+          "最"
+        ],
+        "answer": "真"
+      },
+      {
+        "pattern": "在 + plaats (locatie)",
+        "explanation": "Gebruik 在 gevolgd door een plaatswoord om te zeggen waar iets of iemand is.",
+        "question": "Vul in: 我的手机____桌子上。",
+        "options": [
+          "在",
+          "是",
+          "有"
+        ],
+        "answer": "在"
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "title": "这个工作是他帮我介绍的",
+    "subtitle": "Les 4 - Hulp aanbieden en werk vinden",
+    "vocab": [
+      {
+        "hanzi": "工作",
+        "pinyin": "gōngzuò",
+        "meaning": "werk / werken",
+        "distractors": [
+          "学习",
+          "睡觉",
+          "旅游"
+        ]
+      },
+      {
+        "hanzi": "介绍",
+        "pinyin": "jièshào",
+        "meaning": "voorstellen / aanbevelen",
+        "distractors": [
+          "帮助",
+          "准备",
+          "告诉"
+        ]
+      },
+      {
+        "hanzi": "帮",
+        "pinyin": "bāng",
+        "meaning": "helpen",
+        "distractors": [
+          "找",
+          "等",
+          "让"
+        ]
+      },
+      {
+        "hanzi": "已经",
+        "pinyin": "yǐjīng",
+        "meaning": "al / reeds",
+        "distractors": [
+          "非常",
+          "可能",
+          "一定"
+        ]
+      },
+      {
+        "hanzi": "时间",
+        "pinyin": "shíjiān",
+        "meaning": "tijd",
+        "distractors": [
+          "地方",
+          "意思",
+          "事情"
+        ]
+      }
+    ],
+    "reading": [
+      {
+        "hanzi": "这个工作是他帮我介绍的。",
+        "pinyin": "Zhège gōngzuò shì tā bāng wǒ jièshào de.",
+        "translation": "Dit werk is door hem voor mij geregeld / aanbevolen."
+      },
+      {
+        "hanzi": "你明天有时间吗？",
+        "pinyin": "Nǐ míngtiān yǒu shíjiān ma?",
+        "translation": "Heb je morgen tijd?"
+      },
+      {
+        "hanzi": "我已经准备好了。",
+        "pinyin": "Wǒ yǐjīng zhǔnbèi hǎo le.",
+        "translation": "Ik ben al klaar met voorbereiden."
+      },
+      {
+        "hanzi": "非常谢谢你帮助我！",
+        "pinyin": "Fēicháng xièxie nǐ bāngzhù wǒ!",
+        "translation": "Heel erg bedankt dat je mij helpt!"
+      }
+    ],
+    "writing": [
+      {
+        "prompt": "Schrijf in het Chinees: Ik heb mijn vriend al geholpen.",
+        "hint": "Gebruik 我, 已经, 帮, 朋友, 了.",
+        "modelAnswer": "我已经帮我的朋友了。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Ik ken hem nog niet.",
+        "hint": "Gebruik 我, 还不, 认识, 他.",
+        "modelAnswer": "我还不认识他。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Hij heeft dit werk aan mij voorgesteld.",
+        "hint": "Gebruik 这个工作, 是, 他, 介绍给我的.",
+        "modelAnswer": "这个工作是他介绍给我的。"
+      },
+      {
+        "prompt": "Schrijf in het Chinees: Heb je vandaag tijd om te rusten?",
+        "hint": "Gebruik 你, 今天, 有时间, 休息, 吗.",
+        "modelAnswer": "你今天有时间休息吗？"
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "是……的 (nadruk op wie)",
+        "explanation": "Gebruik 是……的 bij een voltooide handeling om te benadrukken wie iets heeft gedaan.",
+        "question": "Vul in: 这本书____我爸爸买的。",
+        "options": [
+          "是",
+          "有",
+          "在"
+        ],
+        "answer": "是"
+      },
+      {
+        "pattern": "已经……了 (al gebeurd)",
+        "explanation": "Combineer 已经 (al) met 了 aan het eind van de zin om te benadrukken dat iets af is.",
+        "question": "Vul in: 我____吃完饭了。",
+        "options": [
+          "已经",
+          "正在",
+          "非常"
+        ],
+        "answer": "已经"
+      },
+      {
+        "pattern": "……的时候 (wanneer / ten tijde van)",
+        "explanation": "Zet 的时候 achter een werkwoord of tijdwoord om 'wanneer' uit te drukken.",
+        "question": "Vul in: 我去北京____，天气很好。",
+        "options": [
+          "的时候",
+          "以后",
+          "以前"
+        ],
+        "answer": "的时候"
+      },
+      {
+        "pattern": "帮 + persoon + werkwoord (iemand helpen iets te doen)",
+        "explanation": "Zet de persoon die je helpt direct na 帮.",
+        "question": "Vul in: 他____我找工作。",
+        "options": [
+          "帮",
+          "给",
+          "送"
+        ],
+        "answer": "帮"
+      }
+    ]
+  }
+];
+    for (let i = 5; i <= 15; i++) {
+      DEFAULT_CHAPTERS.push({
+        chapter: i,
+        title: `Hoofdstuk ${i}`,
+        subtitle: "Nog geen eigen JSON geladen",
+        placeholder: true,
+        vocab: [],
+        reading: [],
+        writing: [],
+        grammar: []
+      });
+    }
+
+    let state = {
+      currentChapter: null,
+      currentPhase: "vocab",
+      progress: loadJSON(STORAGE_KEY_PROGRESS, {}),
+      customChapters: loadJSON(STORAGE_KEY_CUSTOM_CH, {})
+    };
+
+    function loadJSON(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(state.progress));
+      localStorage.setItem(STORAGE_KEY_CUSTOM_CH, JSON.stringify(state.customChapters));
+    }
+    function getChapterData(num) {
+      return state.customChapters[num] || DEFAULT_CHAPTERS.find(c => c.chapter === num);
+    }
+    function getMaxPoints(ch) {
+      return ch.vocab.length * 1 + ch.reading.length * 1 + ch.writing.length * 2 + ch.grammar.length * 2;
+    }
+    function getChapterProgress(num) {
+      if (!state.progress[num]) state.progress[num] = { vocab: {}, reading: {}, writing: {}, grammar: {} };
+      return state.progress[num];
+    }
+    function sumScores(obj) { return Object.values(obj || {}).reduce((a, b) => a + (Number(b) || 0), 0); }
+    function getChapterScore(num) {
+      const p = getChapterProgress(num);
+      const ch = getChapterData(num);
+      const max = getMaxPoints(ch);
+      const vocab = sumScores(p.vocab), reading = sumScores(p.reading), writing = sumScores(p.writing), grammar = sumScores(p.grammar);
+      const total = vocab + reading + writing + grammar;
+      const pct = max > 0 ? Math.round((total / max) * 100) : 0;
+      return { vocab, reading, writing, grammar, total, max, pct, passed: max > 0 && total / max >= PASS_THRESHOLD };
+    }
+    function isUnlocked(num) { return num === 1 ? true : getChapterScore(num - 1).passed; }
+
+    function renderHome() {
+      document.getElementById("viewHome").classList.remove("hidden");
+      document.getElementById("viewChapter").classList.add("hidden");
+      document.getElementById("btnHome").classList.add("hidden");
+      const grid = document.getElementById("chapterGrid");
+      grid.innerHTML = "";
+      let passedCount = 0;
+      for (let i = 1; i <= 15; i++) {
+        const ch = getChapterData(i);
+        const sc = getChapterScore(i);
+        if (sc.passed) passedCount++;
+        const unlocked = isUnlocked(i) && !ch.placeholder;
+        const card = document.createElement("div");
+        card.className = "chapter-card" + (sc.passed ? " passed" : "") + (!unlocked ? " locked" : "");
+        card.innerHTML = `
+          <div class="chapter-top"><span class="ch-num">LES ${i}</span><span>${sc.passed ? "✓" : unlocked ? "OPEN" : "🔒"}</span></div>
+          <div class="ch-title">${ch.title}</div>
+          <div class="ch-meta">${ch.placeholder ? "Importeer JSON" : `${sc.total}/${sc.max} pt (${sc.pct}%)`}</div>
+        `;
+        if (unlocked) card.addEventListener("click", () => openChapter(i));
+        grid.appendChild(card);
+      }
+      document.getElementById("overallStats").textContent = `${passedCount} / 15 hoofdstukken gehaald (drempel: 80%)`;
+      document.getElementById("overallBar").style.width = `${(passedCount / 15) * 100}%`;
+    }
+
+    function openChapter(num) {
+      state.currentChapter = num;
+      state.currentPhase = "vocab";
+      document.getElementById("viewHome").classList.add("hidden");
+      document.getElementById("viewChapter").classList.remove("hidden");
+      document.getElementById("btnHome").classList.remove("hidden");
+      updateChapterHeader();
+      renderPhase();
+    }
+
+    function updateChapterHeader() {
+      const ch = getChapterData(state.currentChapter);
+      const sc = getChapterScore(state.currentChapter);
+      document.getElementById("chHeaderTitle").textContent = `Les ${ch.chapter}: ${ch.title}`;
+      document.getElementById("chScoreText").textContent = `${sc.total} / ${sc.max} pt (${sc.pct}%)`;
+      const pctOf = val => (sc.max > 0 ? (val / sc.max) * 100 : 0);
+      document.getElementById("segVocab").style.width = pctOf(sc.vocab) + "%";
+      document.getElementById("segReading").style.width = pctOf(sc.reading) + "%";
+      document.getElementById("segWriting").style.width = pctOf(sc.writing) + "%";
+      document.getElementById("segGrammar").style.width = pctOf(sc.grammar) + "%";
+      document.querySelectorAll(".phase-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.phase === state.currentPhase));
+    }
+
+    function renderPhase() {
+      const ch = getChapterData(state.currentChapter);
+      const p = getChapterProgress(state.currentChapter);
+      const panel = document.getElementById("exercisePanel");
+      panel.innerHTML = "";
+      if (state.currentPhase === "vocab") {
+        panel.innerHTML = `<h2>1. Woordenschat (1 pt per item · ${ch.vocab.length} vragen)</h2><p class="panel-sub">Kies de juiste hanzi voor elk kernwoord uit les ${ch.chapter}.</p>`;
+        ch.vocab.forEach((item, idx) => {
+          const box = document.createElement("div");
+          box.className = "exercise-item";
+          const choices = [item.hanzi, ...(item.distractors || []).slice(0, 3)].sort();
+          box.innerHTML = `<div><strong>Vraag ${idx + 1}:</strong> Wat is het Chinese woord voor <em>${item.meaning}</em>?</div><div class="options"></div><div class="feedback ${p.vocab[idx] === 1 ? "ok" : "hidden"}">${p.vocab[idx] === 1 ? `Goed! ${item.hanzi} (${item.pinyin}) = ${item.meaning}` : ""}</div>`;
+          const optWrap = box.querySelector(".options"), fb = box.querySelector(".feedback");
+          choices.forEach(choice => {
+            const b = document.createElement("button");
+            b.className = "opt-btn";
+            b.textContent = choice;
+            if (p.vocab[idx] === 1 && choice === item.hanzi) b.classList.add("correct");
+            b.addEventListener("click", () => {
+              optWrap.querySelectorAll("button").forEach(x => x.classList.remove("correct", "wrong"));
+              if (choice === item.hanzi) {
+                b.classList.add("correct"); p.vocab[idx] = 1;
+                fb.textContent = `Goed! ${item.hanzi} (${item.pinyin}) = ${item.meaning}`; fb.className = "feedback ok";
+              } else {
+                b.classList.add("wrong"); p.vocab[idx] = 0;
+                fb.textContent = `Nog niet juist. Probeer het opnieuw.`; fb.className = "feedback err";
+              }
+              saveState(); updateChapterHeader();
+            });
+            optWrap.appendChild(b);
+          });
+          panel.appendChild(box);
+        });
+      }
+      if (state.currentPhase === "reading") {
+        panel.innerHTML = `<h2>2. Hanzi-zinnen vlot leren lezen (1 pt per item · ${ch.reading.length} zinnen)</h2><p class="panel-sub">Lees eerst zonder pinyin. Klik pas daarna op de hint of markeer als begrepen.</p>`;
+        ch.reading.forEach((item, idx) => {
+          const box = document.createElement("div");
+          box.className = "exercise-item";
+          box.innerHTML = `<div class="hanzi-large">${item.hanzi}</div><div class="hint-box hidden" id="py-${idx}">${item.pinyin} — "${item.translation}"</div><div class="options"><button class="opt-btn" id="btnPy-${idx}">Toon pinyin &amp; vertaling</button><button class="opt-btn ${p.reading[idx] === 1 ? "correct" : ""}" id="btnReadOk-${idx}">Ik kan dit vlot lezen (+1 pt)</button></div>`;
+          box.querySelector(`#btnPy-${idx}`).addEventListener("click", () => box.querySelector(`#py-${idx}`).classList.toggle("hidden"));
+          box.querySelector(`#btnReadOk-${idx}`).addEventListener("click", e => { p.reading[idx] = 1; e.target.classList.add("correct"); saveState(); updateChapterHeader(); });
+          panel.appendChild(box);
+        });
+      }
+      if (state.currentPhase === "writing") {
+        panel.innerHTML = `<h2>3. Zelf zinnen maken (0–2 pt per item · ${ch.writing.length} opdrachten)</h2><p class="panel-sub">Schrijf je zin in hanzi en vergelijk daarna met het voorbeeldantwoord.</p>`;
+        ch.writing.forEach((item, idx) => {
+          const box = document.createElement("div");
+          box.className = "exercise-item";
+          box.innerHTML = `<div><strong>Opdracht ${idx + 1}:</strong> ${item.prompt}</div><div style="font-size:0.85rem; color:var(--muted); margin-top:0.25rem;">Hint: ${item.hint}</div><textarea rows="2" placeholder="Typ hier je Chinese zin..."></textarea><div class="hint-box hidden" id="mod-${idx}">Voorbeeld: ${item.modelAnswer}</div><div class="options"><button class="opt-btn" id="btnMod-${idx}">Toon voorbeeldantwoord</button><button class="opt-btn ${p.writing[idx] === 1 ? "correct" : ""}" data-pts="1">1 pt (bijna)</button><button class="opt-btn ${p.writing[idx] === 2 ? "correct" : ""}" data-pts="2">2 pt (goed)</button></div>`;
+          box.querySelector(`#btnMod-${idx}`).addEventListener("click", () => box.querySelector(`#mod-${idx}`).classList.toggle("hidden"));
+          box.querySelectorAll("[data-pts]").forEach(btn => btn.addEventListener("click", () => {
+            box.querySelectorAll("[data-pts]").forEach(x => x.classList.remove("correct"));
+            btn.classList.add("correct"); p.writing[idx] = Number(btn.dataset.pts); saveState(); updateChapterHeader();
+          }));
+          panel.appendChild(box);
+        });
+      }
+      if (state.currentPhase === "grammar") {
+        panel.innerHTML = `<h2>4. Grammatica begrijpen en toepassen (2 pt per item · ${ch.grammar.length} vragen)</h2><p class="panel-sub">Bestudeer het patroon en kies het juiste ontbrekende deel.</p>`;
+        ch.grammar.forEach((item, idx) => {
+          const box = document.createElement("div");
+          box.className = "exercise-item";
+          box.innerHTML = `<div><strong>Patroon:</strong> ${item.pattern}</div><div style="font-size:0.9rem; color:var(--muted); margin:0.25rem 0 0.6rem;">${item.explanation}</div><div style="font-weight:800;">${item.question}</div><div class="options"></div><div class="feedback ${p.grammar[idx] === 2 ? "ok" : "hidden"}">${p.grammar[idx] === 2 ? `Goed! Antwoord: ${item.answer}` : ""}</div>`;
+          const optWrap = box.querySelector(".options"), fb = box.querySelector(".feedback");
+          item.options.forEach(opt => {
+            const b = document.createElement("button");
+            b.className = "opt-btn"; b.textContent = opt;
+            if (p.grammar[idx] === 2 && opt === item.answer) b.classList.add("correct");
+            b.addEventListener("click", () => {
+              optWrap.querySelectorAll("button").forEach(x => x.classList.remove("correct", "wrong"));
+              if (opt === item.answer) {
+                b.classList.add("correct"); p.grammar[idx] = 2;
+                fb.textContent = `Goed! Antwoord: ${item.answer}`; fb.className = "feedback ok";
+              } else {
+                b.classList.add("wrong"); p.grammar[idx] = 0;
+                fb.textContent = `Niet juist. Bekijk het patroon hierboven en probeer opnieuw.`; fb.className = "feedback err";
+              }
+              saveState(); updateChapterHeader();
+            });
+            optWrap.appendChild(b);
+          });
+          panel.appendChild(box);
+        });
+      }
+      const sc = getChapterScore(state.currentChapter);
+      const banner = document.createElement("div");
+      banner.className = "score-banner";
+      banner.innerHTML = sc.passed
+        ? `<span>Gehaald! ${sc.total}/${sc.max} pt (${sc.pct}%). Het volgende hoofdstuk is vrijgegeven.</span><button class="btn-blue" id="btnNextCh">Terug naar overzicht</button>`
+        : `<span>Huidige score: ${sc.total}/${sc.max} pt (${sc.pct}%). Behaal minimaal 80% om door te gaan.</span>`;
+      panel.appendChild(banner);
+      const nextBtn = banner.querySelector("#btnNextCh");
+      if (nextBtn) nextBtn.addEventListener("click", renderHome);
+    }
+
+    document.querySelectorAll(".phase-tab").forEach(btn => btn.addEventListener("click", () => { state.currentPhase = btn.dataset.phase; updateChapterHeader(); renderPhase(); }));
+    document.getElementById("btnHome").addEventListener("click", renderHome);
+    document.getElementById("btnData").addEventListener("click", () => document.getElementById("dataModal").classList.add("open"));
+    document.getElementById("btnCloseModal").addEventListener("click", () => document.getElementById("dataModal").classList.remove("open"));
+    function downloadJSON(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
+    }
+    document.getElementById("btnExportProgress").addEventListener("click", () => downloadJSON({ progress: state.progress, customChapters: state.customChapters }, "hsk2-voortgang.json"));
+    document.getElementById("btnDownloadTemplate").addEventListener("click", () => downloadJSON(getChapterData(4), "hsk2-hoofdstuk-sjabloon.json"));
+    document.getElementById("fileImport").addEventListener("change", e => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data)) data.forEach(ch => { if (ch.chapter) state.customChapters[ch.chapter] = ch; });
+          else if (data.chapter) state.customChapters[data.chapter] = data;
+          else if (data.progress || data.customChapters) {
+            if (data.progress) state.progress = data.progress;
+            if (data.customChapters) state.customChapters = { ...state.customChapters, ...data.customChapters };
+          }
+          saveState(); document.getElementById("dataModal").classList.remove("open"); renderHome(); alert("JSON succesvol geïmporteerd!");
+        } catch { alert("Ongeldig JSON-bestand. Controleer de syntaxis."); }
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById("btnResetProgress").addEventListener("click", () => {
+      if (!confirm("Weet je zeker dat je alle opgeslagen voortgang wilt wissen?")) return;
+      state.progress = {}; saveState(); document.getElementById("dataModal").classList.remove("open"); renderHome();
+    });
+    renderHome();
+  </script>
 </body>
 </html>
